@@ -46,3 +46,23 @@ def test_placebo_no_encuentra_casi_nada():
     t, total, d = _datos(efecto=0.0)
     Z = palabras.exposiciones(t, total, d.index, minimo=10)
     assert palabras.placebo(Z, d, "y", ["c1"], reps=5)["maximo"] <= 1
+
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "ingesta"))
+import prensa  # noqa: E402
+
+
+def test_titular_desde_el_enlace():
+    s, t = prensa.titular("https://www.larepublica.co/finanzas/dolar-cierra-al-alza-por-reforma-tributaria-4515858")
+    assert s == "finanzas" and t == "dolar cierra al alza por reforma tributaria"
+
+
+def test_mes_del_mapa_del_sitio():
+    assert prensa.mes_de("larepublica", "https://www.larepublica.co/sitemaps/articles_November_2026.xml.gz") == "2026-11"
+    assert prensa.mes_de("portafolio", "https://www.portafolio.co/sitemap-articles-2016-02.xml.gz") == "2016-02"
+    assert prensa.mes_de("larepublica", "https://www.larepublica.co/sitemaps/recent_articles.xml.gz") is None
+
+
+def test_hora_de_bogota():
+    x = prensa.a_bogota(pd.Series(["2026-11-01T01:11-05:00", "2026-11-01T14:00:00Z"]))
+    assert str(x.iloc[0]) == "2026-11-01 01:11:00" and str(x.iloc[1]) == "2026-11-01 09:00:00"
