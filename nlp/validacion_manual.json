@@ -1,0 +1,23 @@
+{
+ "fecha": "2026-11-30",
+ "metodo": "Revisé a mano los titulares que imprime nlp/guia_eventos.py para cada tipo (los cinco de menor similitud que pasan el umbral y hasta diez al azar). Correcto = el titular reporta el evento del tipo, o reacciona a él el mismo día. Incorrecto = otro tema, un pronóstico, una propuesta o una opinión.",
+ "tipos": {
+  "calificacion_baja": {"revisados": 12, "correctos": 10},
+  "calificacion_sube": {"revisados": 2, "correctos": 1},
+  "minhacienda_sale": {"revisados": 10, "correctos": 9},
+  "regla_fiscal": {"revisados": 9, "correctos": 6},
+  "tributaria_radicada": {"revisados": 13, "correctos": 8},
+  "tributaria_cae": {"revisados": 10, "correctos": 8},
+  "banrep_sube": {"revisados": 14, "correctos": 11},
+  "banrep_baja": {"revisados": 12, "correctos": 10},
+  "fed_sube": {"revisados": 10, "correctos": 9},
+  "fed_baja": {"revisados": 8, "correctos": 8},
+  "exploracion_petrolera": {"revisados": 10, "correctos": 9},
+  "ecopetrol_cupula": {"revisados": 5, "correctos": 4},
+  "riesgo_institucional": {"revisados": 14, "correctos": 12},
+  "crisis_gabinete": {"revisados": 10, "correctos": 9},
+  "paro_nacional": {"revisados": 10, "correctos": 10},
+  "eleccion_presidencial": {"revisados": 4, "correctos": 4},
+  "eeuu_castigo": {"revisados": 12, "correctos": 10}
+ }
+}
