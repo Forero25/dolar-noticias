@@ -1,6 +1,8 @@
 """Las palabras de la prensa económica colombiana y el dólar.
 
-Corpus: titulares de La República y Portafolio (ingesta/prensa.py), con hora de publicación.
+Corpus: titulares de La República (ingesta/prensa.py), con hora de publicación, desde 2012. Portafolio también se
+descarga, pero sus mapas del sitio están incompletos (algunos meses traen decenas de artículos y otros, miles), así
+que se deja fuera para no confundir cambios de cobertura con cambios en las noticias.
 
 La TRM de un día es el promedio de lo negociado entre las 8:00 y la 1:00 p. m. Por eso cada titular se asigna a
 una ventana del mercado:
@@ -58,7 +60,7 @@ MIN_DIAS = 120
 
 def cargar() -> pd.DataFrame:
     d = pd.concat([pd.read_parquet(f) for f in PRENSA.glob("*.parquet")], ignore_index=True).drop_duplicates("url")
-    d = d.dropna(subset=["fecha_hora"])
+    d = d[d["medio"] == "larepublica"].dropna(subset=["fecha_hora"])
     d["texto"] = d["texto"].str.replace(r"[^a-z0-9ñ ]", " ", regex=True).str.replace(r"\s+", " ", regex=True).str.strip()
     d["mercado"] = d["texto"].str.contains(MERCADO)
     d["presidente"] = d["texto"].str.contains(PRESIDENTE)
