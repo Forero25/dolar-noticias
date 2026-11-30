@@ -42,6 +42,20 @@ Primero se intentó con la API de búsqueda de GDELT (tono por tema en texto lib
 
 GitHub Actions baja los datos y corre todo cada día hábil (`.github/workflows/datos.yml`). Los resultados quedan en `resultados/evaluacion.json`.
 
+## Lenguaje: qué palabras mueven el dólar (`nlp/`)
+
+- **Corpus.** 348,287 titulares de La República (2012-2026), tomados de los mapas del sitio que el medio publica para los buscadores (`ingesta/prensa.py`, flujo «Prensa»), con hora de publicación. También los 217.000 titulares internacionales de GDELT. Los textos quedan en la caché de GitHub Actions; el repositorio publica solo resultados agregados.
+- **Reloj del mercado.** La TRM promedia lo negociado entre las 8:00 a. m. y la 1:00 p. m. Cada titular se asigna al primer día cuya negociación aún no empezaba; los titulares que reportan el propio mercado se separan (su cierre anticipa mecánicamente el promedio del día siguiente).
+- **Diccionario del dólar.** Log-odds con prior de Dirichlet (Monroe, Colaresi y Quinn, 2008): palabras de los titulares de mercado en días de alza frente a días de baja.
+- **Palabra por palabra.** Una regresión por término (1.901 en La República) con controles de mercados globales, errores de Newey-West, Benjamini-Hochberg y un placebo de fechas barajadas dentro de cada año.
+- **Palabras vigiladas** fijadas de antemano (Petro, reforma tributaria, fracking, calificación…), reportadas siempre.
+- **Temas por significado.** sentence-transformers (`paraphrase-multilingual-MiniLM-L12-v2`) y k-medias en 30 temas, con centros fijos en `nlp/centroides_prensa.npy`.
+- **Pronóstico.** Ridge con mercados del día contra ridge con mercados y palabras, origen móvil desde 2020, Diebold-Mariano.
+
+Resultado: ninguna palabra pasa la corrección por pruebas múltiples para el tamaño del movimiento (el placebo deja pasar 1.0 en promedio), y una para la dirección (placebo: 0.3). Agregar palabras al pronóstico sube el error 15.5 %. La única señal es el tema de elecciones y política, asociado a movimientos algo más grandes. Resultados en `resultados/prensa_nlp.json` y `resultados/nlp.json`.
+
+Los discursos del presidente no se incluyeron: los sitios de la Presidencia no responden desde los servidores de GitHub Actions.
+
 ## Lo que este proyecto no hace
 
 - **No es una recomendación de inversión ni de cobertura cambiaria.** Mide qué tan bien se habría pronosticado en el pasado.
