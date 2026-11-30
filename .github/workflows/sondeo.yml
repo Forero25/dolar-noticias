@@ -1,0 +1,14 @@
+name: Sondeo de medios
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests && python nlp/sondeo_medios.py
