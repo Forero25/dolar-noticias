@@ -38,96 +38,93 @@ import prensa_nlp  # noqa: E402
 SALIDA = RAIZ / "resultados" / "eventos.json"
 VECTORES = RAIZ / "datos" / "prensa" / "vectores_eventos.npz"
 MODELO = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
-UMBRAL = 0.62
+UMBRAL = 0.66
 RACHA = 10
 SEMILLA = 2026
 
 # Cada tipo: frases semilla (el evento contado de varias formas) y filtro de palabras (regex sobre el titular sin tildes).
+EXTRANJERO = (r"espana|mexic|chile|peru|argentin|brasil|ecuador|venezuel|francia|alemania|china|reino unido|europ|bolivia|panama|"
+              r"uruguay|paraguay|india|japon|bolsonaro|milei|boric|maduro|lopez obrador|kast|noboa|boluarte|starmer|secretario de hacienda|"
+              r"distrital|concejo|alcald|gobernaci|departament|bogota|antioquia|guajira|catatumbo")
+PROYECCION = r"podria|esperan|espera que|preve|preven|proyecta|analistas|anif|expectativ|apuesta|seria|sondeo|encuesta|minutas"
+# Cada tipo: frases semilla, un filtro de tema, un filtro de acción (lo que pasó) y exclusiones. Todos sobre el titular sin tildes.
 TIPOS = {
-    "calificacion_baja": {
-        "es": "Rebajan la calificación de Colombia", "en": "Colombia's credit rating is cut",
-        "semillas": ["rebajan la calificacion crediticia de colombia", "colombia pierde el grado de inversion",
-                     "moodys baja la calificacion de colombia", "standard and poors rebaja la nota de la deuda de colombia",
-                     "fitch degrada la calificacion soberana de colombia", "calificadora cambia a negativa la perspectiva de colombia"],
-        "filtro": r"calific|grado de inversion|moody|fitch|standard|\bs p\b|nota soberana|perspectiva negativa"},
-    "calificacion_sube": {
-        "es": "Mejoran la calificación de Colombia", "en": "Colombia's credit rating is raised",
-        "semillas": ["mejoran la calificacion crediticia de colombia", "colombia recupera el grado de inversion",
-                     "calificadora sube la nota de colombia", "perspectiva de la calificacion de colombia pasa a estable"],
-        "filtro": r"calific|grado de inversion|moody|fitch|standard|\bs p\b|nota soberana"},
-    "minhacienda_sale": {
-        "es": "Sale el ministro de Hacienda", "en": "Finance minister leaves",
-        "semillas": ["renuncia el ministro de hacienda", "nuevo ministro de hacienda de colombia", "sale el ministro de hacienda del gobierno",
-                     "presidente designa nuevo ministro de hacienda"],
-        "filtro": r"hacienda|minhacienda"},
-    "regla_fiscal": {
-        "es": "Se flexibiliza o suspende la regla fiscal", "en": "Fiscal rule is loosened or suspended",
-        "semillas": ["gobierno suspende la regla fiscal", "activan la clausula de escape de la regla fiscal",
-                     "gobierno modifica la regla fiscal para gastar mas", "se incumple la meta de la regla fiscal"],
-        "filtro": r"regla fiscal|clausula de escape|carf"},
-    "deficit_mayor": {
-        "es": "Déficit o deuda mayores de lo previsto", "en": "Deficit or debt above plan",
-        "semillas": ["deficit fiscal sera mayor de lo previsto", "gobierno eleva la meta de deficit fiscal",
-                     "marco fiscal de mediano plazo preve mas deuda", "recaudo de impuestos cae por debajo de la meta"],
-        "filtro": r"deficit|deuda publica|marco fiscal|recaudo|hueco fiscal"},
-    "tributaria_radicada": {
-        "es": "Radican una reforma tributaria", "en": "Tax reform bill is filed",
-        "semillas": ["gobierno radica la reforma tributaria en el congreso", "presentan el proyecto de reforma tributaria",
-                     "minhacienda radico la ley de financiamiento"],
-        "filtro": r"tributari|ley de financiamiento|impuest"},
-    "tributaria_cae": {
-        "es": "Se hunde o retiran una reforma tributaria", "en": "Tax reform fails or is withdrawn",
-        "semillas": ["se hunde la reforma tributaria en el congreso", "gobierno retira la reforma tributaria",
-                     "congreso archiva la ley de financiamiento"],
-        "filtro": r"tributari|ley de financiamiento"},
-    "banrep_sube": {
-        "es": "El Banco de la República sube tasas", "en": "Central bank raises rates",
-        "semillas": ["banco de la republica sube las tasas de interes", "emisor aumenta su tasa de interes", "junta del banrep eleva la tasa"],
-        "filtro": r"banco de la republica|banrep|emisor|junta directiva"},
-    "banrep_baja": {
-        "es": "El Banco de la República baja tasas", "en": "Central bank cuts rates",
-        "semillas": ["banco de la republica recorta las tasas de interes", "emisor baja su tasa de interes", "junta del banrep reduce la tasa"],
-        "filtro": r"banco de la republica|banrep|emisor|junta directiva"},
-    "fed_sube": {
-        "es": "La Fed sube tasas", "en": "Fed raises rates",
-        "semillas": ["la reserva federal sube las tasas de interes", "la fed aumenta su tasa de interes"],
-        "filtro": r"\bfed\b|reserva federal"},
-    "fed_baja": {
-        "es": "La Fed baja tasas", "en": "Fed cuts rates",
-        "semillas": ["la reserva federal recorta las tasas de interes", "la fed baja su tasa de interes"],
-        "filtro": r"\bfed\b|reserva federal"},
-    "exploracion_petrolera": {
-        "es": "Se frena la exploración de petróleo o gas", "en": "Oil and gas exploration is halted",
-        "semillas": ["gobierno no firmara nuevos contratos de exploracion de petroleo y gas", "fin de la exploracion petrolera en colombia",
-                     "gobierno prohibe el fracking", "ministra de minas anuncia que no habra nuevas rondas de exploracion"],
-        "filtro": r"exploraci|fracking|contratos petroleros|nuevos contratos|rondas"},
-    "ecopetrol_cupula": {
-        "es": "Cambio en la cúpula de Ecopetrol", "en": "Ecopetrol leadership change",
-        "semillas": ["renuncia el presidente de ecopetrol", "nuevo presidente de ecopetrol", "cambio en la junta directiva de ecopetrol"],
-        "filtro": r"ecopetrol"},
-    "riesgo_institucional": {
-        "es": "Constituyente, expropiación o emergencia económica", "en": "Constituent assembly, expropriation or economic emergency",
-        "semillas": ["petro propone una asamblea nacional constituyente", "gobierno plantea expropiaciones", "presidente decreta la emergencia economica",
-                     "gobierno convoca consulta popular"],
-        "filtro": r"constituyente|expropi|emergencia economica|consulta popular|conmocion"},
-    "crisis_gabinete": {
-        "es": "Crisis de gabinete", "en": "Cabinet crisis",
-        "semillas": ["presidente pide la renuncia protocolaria a todo su gabinete", "crisis ministerial en el gobierno", "salen varios ministros del gabinete"],
-        "filtro": r"gabinete|ministros|ministerial|renuncia protocolaria"},
-    "paro_nacional": {
-        "es": "Paro nacional o protestas masivas", "en": "National strike or mass protests",
-        "semillas": ["paro nacional en colombia", "bloqueos y protestas en todo el pais", "manifestaciones masivas contra el gobierno"],
-        "filtro": r"paro|protest|bloqueo|manifestac"},
-    "eleccion_presidencial": {
-        "es": "Resultado de elección presidencial", "en": "Presidential election result",
-        "semillas": ["resultados de la primera vuelta presidencial", "gana la segunda vuelta y sera el nuevo presidente de colombia",
-                     "candidato pasa a segunda vuelta presidencial"],
-        "filtro": r"vuelta|presidencial|elecci|gana la presidencia|presidente electo"},
-    "eeuu_castigo": {
-        "es": "Aranceles, sanciones o descertificación de EE. UU.", "en": "US tariffs, sanctions or decertification",
-        "semillas": ["estados unidos impone aranceles a colombia", "trump anuncia aranceles a los productos colombianos",
-                     "estados unidos descertifica a colombia en la lucha antidrogas", "estados unidos sanciona al presidente de colombia"],
-        "filtro": r"arancel|descertific|sancion|ofac|lista clinton"},
+    "calificacion_baja": {"es": "Rebajan la calificación de Colombia", "en": "Colombia's credit rating is cut",
+        "semillas": ["rebajan la calificacion crediticia de colombia", "colombia pierde el grado de inversion", "moodys baja la calificacion de colombia",
+                     "standard and poors rebaja la nota de la deuda de colombia", "fitch cambia a negativa la perspectiva de colombia"],
+        "tema": r"calific|grado de inversion|moody|fitch|standard|\bs p\b|nota soberana|nota crediticia",
+        "accion": r"rebaj|\bbaja\b|\bbajo\b|degrad|recort|pierde|perdio|negativ", "excluir": EXTRANJERO + "|" + PROYECCION + r"|ecopetrol|banco|bancolombia|empresa"},
+    "calificacion_sube": {"es": "Mejoran la calificación o la perspectiva", "en": "Rating or outlook is raised",
+        "semillas": ["mejoran la calificacion crediticia de colombia", "calificadora sube la nota de colombia", "perspectiva de colombia pasa de negativa a estable"],
+        "tema": r"calific|grado de inversion|moody|fitch|standard|\bs p\b|nota soberana|nota crediticia",
+        "accion": r"\beleva|\bsube|\bsubio|mejor|positiv|recupera", "excluir": EXTRANJERO + "|" + PROYECCION + r"|ecopetrol|banco|bancolombia|empresa|seguros"},
+    "minhacienda_sale": {"es": "Sale el ministro de Hacienda", "en": "Finance minister leaves",
+        "semillas": ["renuncia el ministro de hacienda", "presidente designa nuevo ministro de hacienda", "sale el ministro de hacienda del gobierno"],
+        "tema": r"ministro de hacienda|minhacienda", "accion": r"renunci|nuevo ministro|designa|nombra|reemplaz|salida|\bsale\b|se va|llega a hacienda",
+        "excluir": EXTRANJERO + r"|viceministro|exministro|entrevista"},
+    "regla_fiscal": {"es": "Se suspende o flexibiliza la regla fiscal", "en": "Fiscal rule is suspended or loosened",
+        "semillas": ["gobierno suspende la regla fiscal", "activan la clausula de escape de la regla fiscal", "gobierno flexibiliza la regla fiscal"],
+        "tema": r"regla fiscal|clausula de escape", "accion": r"suspend|clausula de escape|flexibiliz|modific|cambia|incumpl|activ|levant",
+        "excluir": EXTRANJERO + "|" + PROYECCION + r"|sugieren|piden|demandan"},
+    "deficit_mayor": {"es": "Déficit fiscal mayor de lo previsto", "en": "Fiscal deficit above plan",
+        "semillas": ["el deficit fiscal sera mayor de lo previsto", "gobierno eleva la meta de deficit fiscal", "hueco fiscal mas grande de lo esperado"],
+        "tema": r"deficit fiscal|hueco fiscal|deficit del gobierno|marco fiscal", "accion": r"mayor|sube|subio|aument|dispar|eleva|record|maximo|hueco",
+        "excluir": EXTRANJERO + "|" + PROYECCION + r"|comercial|cuenta corriente|balanza"},
+    "tributaria_radicada": {"es": "Radican una reforma tributaria", "en": "Tax reform bill is filed",
+        "semillas": ["gobierno radica la reforma tributaria en el congreso", "presentan el proyecto de reforma tributaria", "minhacienda radico la ley de financiamiento"],
+        "tema": r"reforma tributaria|ley de financiamiento|tributaria", "accion": r"radic|present|llega al congreso|entrega",
+        "excluir": EXTRANJERO + "|" + PROYECCION},
+    "tributaria_cae": {"es": "Se hunde o retiran una reforma tributaria", "en": "Tax reform fails or is withdrawn",
+        "semillas": ["se hunde la reforma tributaria en el congreso", "gobierno retira la reforma tributaria", "congreso archiva la ley de financiamiento"],
+        "tema": r"reforma tributaria|ley de financiamiento|tributaria", "accion": r"hund|archiv|retir|naufrag|tumb|inexequible|cae la|cayo la",
+        "excluir": EXTRANJERO + "|" + PROYECCION},
+    "banrep_sube": {"es": "El Banco de la República sube tasas", "en": "Central bank raises rates",
+        "semillas": ["banco de la republica subio las tasas de interes", "el emisor aumento su tasa de interes"],
+        "tema": r"banco de la republica|banrep|emisor|junta directiva", "accion": r"subio|elevo|aumento|incremento|\bsube\b|\beleva\b",
+        "excluir": PROYECCION + r"|bbva|emisores|utilidades|ganancias|inflacion de"},
+    "banrep_baja": {"es": "El Banco de la República baja tasas", "en": "Central bank cuts rates",
+        "semillas": ["banco de la republica recorto las tasas de interes", "el emisor bajo su tasa de interes"],
+        "tema": r"banco de la republica|banrep|emisor|junta directiva", "accion": r"recort|bajo la|bajo su|bajo tasa|redujo|rebajo|\bbaja la|\bbaja su|\bbaja tasa",
+        "excluir": PROYECCION + r"|bbva|emisores|utilidades|ganancias|cayeron"},
+    "fed_sube": {"es": "La Fed sube tasas", "en": "Fed raises rates",
+        "semillas": ["la reserva federal subio las tasas de interes", "la fed aumento su tasa de interes"],
+        "tema": r"\bfed\b|reserva federal", "accion": r"subio|elevo|aumento|incremento|\bsube\b|\beleva\b",
+        "excluir": PROYECCION + r"|inflacion|minutas|prevision|bullard|kaplan|evans|summers|krugman|goldman"},
+    "fed_baja": {"es": "La Fed baja tasas", "en": "Fed cuts rates",
+        "semillas": ["la reserva federal recorto las tasas de interes", "la fed bajo su tasa de interes"],
+        "tema": r"\bfed\b|reserva federal", "accion": r"recort|bajo la|bajo su|redujo|rebajo|\bbaja la|\bbaja su",
+        "excluir": PROYECCION + r"|trump pide|pidio|minutas|descarta"},
+    "exploracion_petrolera": {"es": "Se frena la exploración petrolera o el fracking", "en": "Oil exploration or fracking is halted",
+        "semillas": ["gobierno no firmara nuevos contratos de exploracion de petroleo y gas", "gobierno prohibe el fracking en colombia",
+                     "no habra nuevas rondas de exploracion petrolera"],
+        "tema": r"exploraci|fracking|contratos petroleros|nuevos contratos|rondas", "accion": r"no habra|no firmar|prohib|pausa|frena|suspend|fin de|sin nuevos|no se firmar|no mas",
+        "excluir": EXTRANJERO + "|" + PROYECCION + r"|carbon|mineria"},
+    "ecopetrol_cupula": {"es": "Cambio en la cúpula de Ecopetrol", "en": "Ecopetrol leadership change",
+        "semillas": ["renuncia el presidente de ecopetrol", "nuevo presidente de ecopetrol", "cambian la junta directiva de ecopetrol"],
+        "tema": r"ecopetrol", "accion": r"(presidente|junta|gerente).*(renunci|nuevo|nombra|design|sale|salida|reemplaz|destitu)|(renunci|nuevo|nombra|design|salida|reemplaz|destitu).*(presidente|junta|gerente)",
+        "excluir": PROYECCION},
+    "riesgo_institucional": {"es": "Constituyente, expropiación o emergencia económica", "en": "Constituent assembly, expropriation or economic emergency",
+        "semillas": ["petro propone una asamblea nacional constituyente", "gobierno plantea expropiaciones", "presidente decreta la emergencia economica nacional",
+                     "gobierno convoca una consulta popular"],
+        "tema": r"constituyente|expropi|emergencia economica|consulta popular", "accion": r".",
+        "excluir": EXTRANJERO + r"|nego|niega|descarta|abc|contraloria"},
+    "crisis_gabinete": {"es": "Crisis de gabinete", "en": "Cabinet crisis",
+        "semillas": ["presidente pide la renuncia protocolaria a todo su gabinete", "crisis ministerial en el gobierno", "revolcon en el gabinete"],
+        "tema": r"gabinete|ministros|ministerial", "accion": r"renuncia protocolaria|crisis|remezon|revolcon|cambio de gabinete|nuevos ministros|salen|salida",
+        "excluir": EXTRANJERO},
+    "paro_nacional": {"es": "Paro nacional o protestas masivas", "en": "National strike or mass protests",
+        "semillas": ["paro nacional en colombia", "bloqueos y protestas en todo el pais", "paro camionero en el pais"],
+        "tema": r"paro nacional|paro camionero|estallido|protestas en todo el pais|paro armado|jornada de protestas", "accion": r".",
+        "excluir": EXTRANJERO + r"|aniversario"},
+    "eleccion_presidencial": {"es": "Resultado de elección presidencial", "en": "Presidential election result",
+        "semillas": ["resultados de la primera vuelta presidencial en colombia", "gana la segunda vuelta y sera el nuevo presidente de colombia"],
+        "tema": r"vuelta|presidente electo|gana la presidencia|elecciones presidenciales", "accion": r"gan|resultado|pasa|presidente electo|triunfo|definen|disputar",
+        "excluir": EXTRANJERO + r"|seleccion|casa blanca|propuestas|encuesta|sondeo|candidatos que"},
+    "eeuu_castigo": {"es": "Aranceles, sanciones o descertificación de EE. UU. a Colombia", "en": "US tariffs, sanctions or decertification on Colombia",
+        "semillas": ["estados unidos impone aranceles a colombia", "estados unidos descertifica a colombia en la lucha antidrogas",
+                     "estados unidos sanciona al presidente de colombia", "trump anuncia aranceles a los productos colombianos"],
+        "tema": r"arancel|descertific|sancion|ofac|lista clinton", "accion": r"colombia|petro|colombian",
+        "excluir": PROYECCION + r"|levanta|elimina|china|mexico|europ|venezuel"},
 }
 
 
@@ -135,7 +132,8 @@ def candidatos(d: pd.DataFrame) -> pd.DataFrame:
     """Titulares que pasan el filtro de algún tipo (sin opinión y sin reportes del propio mercado)."""
     d = d[~d["opinion"] & ~d["mercado"]].copy()
     for k, t in TIPOS.items():
-        d[f"f_{k}"] = d["texto"].str.contains(t["filtro"], regex=True)
+        d[f"f_{k}"] = (d["texto"].str.contains(t["tema"], regex=True) & d["texto"].str.contains(t["accion"], regex=True)
+                       & ~d["texto"].str.contains(t["excluir"], regex=True))
     return d[d[[f"f_{k}" for k in TIPOS]].any(axis=1)].reset_index(drop=True)
 
 
@@ -245,7 +243,7 @@ def main():
         # Muestra para revisar a mano la precisión: los más parecidos y los que apenas pasan el umbral.
         g = c[c["tipo"] == k].sort_values("similitud")
         print(f"\n### {k} · {len(e)} eventos · {len(g)} titulares · media {r['media_pb']} pb {r['ic95']} p={r['p_direccion']} · tamaño x{r['veces_lo_normal']} p={r['p_tamano']}")
-        for x in pd.concat([g.head(6), g.sample(min(6, len(g)), random_state=1)]).drop_duplicates("texto").itertuples():
+        for x in pd.concat([g.head(5), g.sample(min(10, len(g)), random_state=1)]).drop_duplicates("texto").itertuples():
             print(f"   {x.similitud:.2f} {x.dia.date()} {x.texto}")
     tipos = list(out["tipos"])
     for clave in ("p_direccion", "p_tamano"):

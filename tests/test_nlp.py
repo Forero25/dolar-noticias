@@ -119,5 +119,15 @@ def test_reaccion_anormal_descuenta_el_mundo():
 
 def test_los_filtros_y_las_semillas_estan_completos():
     for k, t in evm.TIPOS.items():
-        assert t["semillas"] and t["filtro"] and t["es"] and t["en"], k
-        assert any(re.search(t["filtro"], s) for s in t["semillas"]), f"{k}: ninguna semilla pasa su propio filtro"
+        assert t["semillas"] and t["tema"] and t["es"] and t["en"], k
+        pasa = [s for s in t["semillas"] if re.search(t["tema"], s) and re.search(t["accion"], s) and not re.search(t["excluir"], s)]
+        assert pasa, f"{k}: ninguna semilla pasa sus propios filtros"
+
+
+def test_fechas_confiables_descarta_la_actualizacion_masiva():
+    n = 3000
+    f = pd.Series(pd.date_range("2018-01-01", periods=n, freq="6h"))
+    f.iloc[100:400] = pd.Timestamp("2017-02-01")  # artículos viejos con la fecha de una actualización masiva
+    d = pd.DataFrame({"url": [f"https://x.co/a/titulo-{1000 + i}" for i in range(n)], "fecha_hora": f})
+    ok = prensa_nlp.fechas_confiables(d)
+    assert not ok.iloc[150:350].any() and ok.iloc[1000:].all()

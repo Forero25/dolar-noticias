@@ -58,9 +58,34 @@ SEMILLA = 2026
 MIN_DIAS = 120
 
 
+def fechas_confiables(d: pd.DataFrame, tolerancia_dias: float = 2.0, veces: float = 5.0) -> pd.Series:
+    """El mapa del sitio da la última modificación, no siempre la publicación: hay actualizaciones masivas que le ponen
+    la misma fecha a miles de artículos viejos. Dos reglas:
+    - días masivos: un día con más de `veces` el número mediano de artículos de los 60 días a su alrededor se descarta;
+    - vecinos: el número de cada artículo crece con el tiempo, así que su fecha debe estar cerca de la mediana de las
+      fechas de sus vecinos en número."""
+    dia = d["fecha_hora"].dt.normalize()
+    cuenta = dia.value_counts().sort_index().asfreq("D", fill_value=0)
+    tipico = cuenta.rolling(61, center=True, min_periods=10).median().clip(lower=1)
+    masivo = cuenta > veces * tipico
+    ok = ~dia.map(masivo).fillna(False).astype(bool)
+    num = pd.to_numeric(d["url"].str.extract(r"-(\d+)$")[0], errors="coerce")
+    base = d[ok & num.notna()]
+    orden = num[base.index].sort_values().index
+    f = base.loc[orden, "fecha_hora"].astype("int64")
+    med = f.rolling(201, center=True, min_periods=30).median()
+    vecino = ((f - med).abs() <= tolerancia_dias * 86400e9).reindex(d.index).fillna(False)
+    return ok & vecino
+
+
 def cargar() -> pd.DataFrame:
-    d = pd.concat([pd.read_parquet(f) for f in PRENSA.glob("*.parquet")], ignore_index=True).drop_duplicates("url")
-    d = d[d["medio"] == "larepublica"].dropna(subset=["fecha_hora"])
+    d = pd.concat([pd.read_parquet(f) for f in PRENSA.glob("*.parquet") if not f.name.startswith("vectores")], ignore_index=True)
+    d = d.drop_duplicates("url")
+    d = d[d["medio"] == "larepublica"].dropna(subset=["fecha_hora"]).reset_index(drop=True)
+    ok = fechas_confiables(d)
+    print(f"fechas confiables: {ok.mean():.1%} de {len(d):,}; fechas más repetidas entre las descartadas:",
+          d.loc[~ok, "fecha_hora"].dt.date.value_counts().head(5).to_dict(), flush=True)
+    d = d[ok]
     d["texto"] = d["texto"].str.replace(r"[^a-z0-9ñ ]", " ", regex=True).str.replace(r"\s+", " ", regex=True).str.strip()
     d["mercado"] = d["texto"].str.contains(MERCADO)
     d["presidente"] = d["texto"].str.contains(PRESIDENTE)
