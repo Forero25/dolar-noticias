@@ -1,0 +1,30 @@
+name: Guía de eventos
+on:
+  schedule:
+    - cron: "47 9 * * 1"   # semanal, después del flujo «Prensa»
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: guia, cancel-in-progress: false}
+jobs:
+  guia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache/restore@v4
+        with: {path: datos, key: "datos-guia-${{ github.run_id }}", restore-keys: "datos-"}
+      # Titulares de prensa y vectores ya calculados (se guardan para la próxima corrida)
+      - uses: actions/cache@v4
+        with: {path: datos/prensa, key: "prensa-${{ github.run_id }}", restore-keys: "prensa-"}
+      - run: pip install -r requirements.txt && pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install sentence-transformers
+      - run: python nlp/guia_eventos.py
+      - name: Guardar resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resultados/eventos.json
+          git diff --cached --quiet || (git commit -m "Guía de eventos actualizada" && git pull --rebase -X theirs && git push)

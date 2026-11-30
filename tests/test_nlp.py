@@ -1,4 +1,5 @@
 import pathlib
+import re
 import sys
 
 import numpy as np
@@ -90,3 +91,33 @@ def test_detecta_titulares_de_mercado_y_del_presidente():
     assert prensa_nlp.MERCADO.search("dolar cierra al alza por tensiones")
     assert not prensa_nlp.MERCADO.search("gobierno radica reforma pensional")
     assert prensa_nlp.PRESIDENTE.search("petro anuncia nueva reforma")
+
+
+import guia_eventos as evm  # noqa: E402
+
+
+def test_un_evento_por_racha():
+    habiles = pd.bdate_range("2024-01-01", periods=60)
+    c = pd.DataFrame({"tipo": ["a", "a", "a", "b"], "dia": habiles[[0, 3, 20, 3]], "fecha_hora": habiles[[0, 3, 20, 3]],
+                      "texto": list("wxyz"), "url": list("wxyz"), "similitud": [0.7] * 4})
+    e = evm.eventos(c, habiles)
+    assert sorted(e[e.tipo == "a"]["dia"].dt.day.tolist()) == [1, 29]  # el del día 3 es cobertura del primero
+    assert e[e.tipo == "a"].iloc[0]["cobertura"] == 2
+
+
+def test_reaccion_anormal_descuenta_el_mundo():
+    rng = np.random.default_rng(0)
+    f = pd.bdate_range("2020-01-01", periods=800)
+    g = rng.normal(0, 0.005, len(f))
+    r = 0.8 * g + rng.normal(0, 0.002, len(f))
+    r[400] += 0.03  # choque propio de Colombia el día 400
+    mk = pd.DataFrame({"trm": 4000 * np.exp(np.cumsum(r)), "dolar_amplio_r1": g}, index=f)
+    a = evm.anormal(mk, ["dolar_amplio_r1"], -1, 1)
+    assert abs(a.iloc[400] - 300) < 60  # unos 300 puntos básicos, no los del mundo
+    assert abs(a.drop(f[399:402]).mean()) < 5
+
+
+def test_los_filtros_y_las_semillas_estan_completos():
+    for k, t in evm.TIPOS.items():
+        assert t["semillas"] and t["filtro"] and t["es"] and t["en"], k
+        assert any(re.search(t["filtro"], s) for s in t["semillas"]), f"{k}: ninguna semilla pasa su propio filtro"
