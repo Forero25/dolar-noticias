@@ -105,6 +105,7 @@ def ventanas(ts: pd.Series, habiles: pd.DatetimeIndex) -> pd.DataFrame:
     siguiente = pd.Series(habiles[np.minimum(pos, len(habiles) - 1)], index=ts.index)
     siguiente[pos >= len(habiles)] = pd.NaT
     destino = siguiente.where(~(durante | mismo), dia)
+    destino[ts < habiles[0]] = pd.NaT  # antes del primer día con datos de mercado: sin día asignable
     return pd.DataFrame({"dia": destino, "ventana": np.where(durante, "durante", "antes")}, index=ts.index)
 
 

@@ -38,7 +38,7 @@ VIGILADOS = ["petro", "duque", "santos", "reforma", "tax reform", "reforma tribu
              "eln", "farc", "peace", "paz", "venezuela", "maduro", "trump", "tariffs", "protests", "paro", "strike", "cocaine", "coca"]
 
 
-def panel_mercado() -> pd.DataFrame:
+def panel_mercado(inicio: str = INICIO) -> pd.DataFrame:
     import variables
     trm = pd.read_csv(RAIZ / "datos_publicos" / "trm.csv", parse_dates=["fecha"])
     merc = pd.read_parquet(RAIZ / "datos" / "mercados.parquet") if (RAIZ / "datos" / "mercados.parquet").exists() else None
@@ -55,7 +55,7 @@ def panel_mercado() -> pd.DataFrame:
     d["r_pb"] = d["r"] * 1e4
     d["tamano_manana"] = d["tamano"].shift(-1)
     d["r_pb_manana"] = d["r_pb"].shift(-1)
-    return d.loc[INICIO:]
+    return d.loc[inicio:]
 
 
 def exposiciones(t: pd.DataFrame, total: pd.Series, fechas: pd.DatetimeIndex, minimo=MIN_DIAS) -> pd.DataFrame:

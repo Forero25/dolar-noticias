@@ -40,13 +40,16 @@ VECTORES = RAIZ / "datos" / "prensa" / "vectores_eventos.npz"
 MODELO = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
 UMBRAL = 0.66
 RACHA = 10
+INICIO_EVENTOS = "2016-03-01"  # los controles de mercados globales empiezan en 2016
 SEMILLA = 2026
 
 # Cada tipo: frases semilla (el evento contado de varias formas) y filtro de palabras (regex sobre el titular sin tildes).
 EXTRANJERO = (r"espana|mexic|chile|peru|argentin|brasil|ecuador|venezuel|francia|alemania|china|reino unido|europ|bolivia|panama|"
-              r"uruguay|paraguay|india|japon|bolsonaro|milei|boric|maduro|lopez obrador|kast|noboa|boluarte|starmer|secretario de hacienda|"
-              r"distrital|concejo|alcald|gobernaci|departament|bogota|antioquia|guajira|catatumbo")
-PROYECCION = r"podria|esperan|espera que|preve|preven|proyecta|analistas|anif|expectativ|apuesta|seria|sondeo|encuesta|minutas"
+              r"uruguay|paraguay|india|japon|bolsonaro|milei|boric|maduro|lopez obrador|kast|noboa|boluarte|starmer|macron|harris|secretario de hacienda|"
+              r"distrital|concejo|alcald|gobernaci|departament|bogota|antioquia|guajira|catatumbo|narino|pasto|regional|uaesp")
+PROYECCION = (r"podria|esperan|espera |espera que|preve|preven|proyecta|analistas|anif|expectativ|apuesta|seria|sondeo|encuesta|minutas|"
+              r"\bsi\b|habria|vendria|recortaria|subiria|radicara|presentara|se va a|abre la puerta|camino|deberia|debe |insinua|alista|"
+              r"apetito|considerar|efecto|riesgo de|consecuencias|que pasaria|lo que trae|pensamiento|retos")
 # Cada tipo: frases semilla, un filtro de tema, un filtro de acción (lo que pasó) y exclusiones. Todos sobre el titular sin tildes.
 TIPOS = {
     "calificacion_baja": {"es": "Rebajan la calificación de Colombia", "en": "Colombia's credit rating is cut",
@@ -64,12 +67,8 @@ TIPOS = {
         "excluir": EXTRANJERO + r"|viceministro|exministro|entrevista"},
     "regla_fiscal": {"es": "Se suspende o flexibiliza la regla fiscal", "en": "Fiscal rule is suspended or loosened",
         "semillas": ["gobierno suspende la regla fiscal", "activan la clausula de escape de la regla fiscal", "gobierno flexibiliza la regla fiscal"],
-        "tema": r"regla fiscal|clausula de escape", "accion": r"suspend|clausula de escape|flexibiliz|modific|cambia|incumpl|activ|levant",
+        "tema": r"regla fiscal|clausula de escape", "accion": r"suspend|clausula de escape|incumpl|activ",
         "excluir": EXTRANJERO + "|" + PROYECCION + r"|sugieren|piden|demandan"},
-    "deficit_mayor": {"es": "Déficit fiscal mayor de lo previsto", "en": "Fiscal deficit above plan",
-        "semillas": ["el deficit fiscal sera mayor de lo previsto", "gobierno eleva la meta de deficit fiscal", "hueco fiscal mas grande de lo esperado"],
-        "tema": r"deficit fiscal|hueco fiscal|deficit del gobierno|marco fiscal", "accion": r"mayor|sube|subio|aument|dispar|eleva|record|maximo|hueco",
-        "excluir": EXTRANJERO + "|" + PROYECCION + r"|comercial|cuenta corriente|balanza"},
     "tributaria_radicada": {"es": "Radican una reforma tributaria", "en": "Tax reform bill is filed",
         "semillas": ["gobierno radica la reforma tributaria en el congreso", "presentan el proyecto de reforma tributaria", "minhacienda radico la ley de financiamiento"],
         "tema": r"reforma tributaria|ley de financiamiento|tributaria", "accion": r"radic|present|llega al congreso|entrega",
@@ -89,11 +88,11 @@ TIPOS = {
     "fed_sube": {"es": "La Fed sube tasas", "en": "Fed raises rates",
         "semillas": ["la reserva federal subio las tasas de interes", "la fed aumento su tasa de interes"],
         "tema": r"\bfed\b|reserva federal", "accion": r"subio|elevo|aumento|incremento|\bsube\b|\beleva\b",
-        "excluir": PROYECCION + r"|inflacion|minutas|prevision|bullard|kaplan|evans|summers|krugman|goldman"},
+        "excluir": PROYECCION + r"|inflacion|minutas|prevision|bullard|kaplan|evans|summers|krugman|goldman|harker|nomura|williams|daly|logan|powell dice|mayores aumentos|wall street"},
     "fed_baja": {"es": "La Fed baja tasas", "en": "Fed cuts rates",
         "semillas": ["la reserva federal recorto las tasas de interes", "la fed bajo su tasa de interes"],
         "tema": r"\bfed\b|reserva federal", "accion": r"recort|bajo la|bajo su|redujo|rebajo|\bbaja la|\bbaja su",
-        "excluir": PROYECCION + r"|trump pide|pidio|minutas|descarta"},
+        "excluir": PROYECCION + r"|trump pide|pidio|minutas|descarta|daly|logan|debatio|rendimientos|indicadores|seguira"},
     "exploracion_petrolera": {"es": "Se frena la exploración petrolera o el fracking", "en": "Oil exploration or fracking is halted",
         "semillas": ["gobierno no firmara nuevos contratos de exploracion de petroleo y gas", "gobierno prohibe el fracking en colombia",
                      "no habra nuevas rondas de exploracion petrolera"],
@@ -101,13 +100,13 @@ TIPOS = {
         "excluir": EXTRANJERO + "|" + PROYECCION + r"|carbon|mineria"},
     "ecopetrol_cupula": {"es": "Cambio en la cúpula de Ecopetrol", "en": "Ecopetrol leadership change",
         "semillas": ["renuncia el presidente de ecopetrol", "nuevo presidente de ecopetrol", "cambian la junta directiva de ecopetrol"],
-        "tema": r"ecopetrol", "accion": r"(presidente|junta|gerente).*(renunci|nuevo|nombra|design|sale|salida|reemplaz|destitu)|(renunci|nuevo|nombra|design|salida|reemplaz|destitu).*(presidente|junta|gerente)",
-        "excluir": PROYECCION},
+        "tema": r"presidente de ecopetrol|presidente al frente de ecopetrol|ecopetrol tendra", "accion": r"renunci|nuevo|nombra|design|sale\\b|salida|reemplaz|destitu|tendra",
+        "excluir": PROYECCION + r"|junta|vicepresidente|uso |nego"},
     "riesgo_institucional": {"es": "Constituyente, expropiación o emergencia económica", "en": "Constituent assembly, expropriation or economic emergency",
         "semillas": ["petro propone una asamblea nacional constituyente", "gobierno plantea expropiaciones", "presidente decreta la emergencia economica nacional",
                      "gobierno convoca una consulta popular"],
         "tema": r"constituyente|expropi|emergencia economica|consulta popular", "accion": r".",
-        "excluir": EXTRANJERO + r"|nego|niega|descarta|abc|contraloria"},
+        "excluir": EXTRANJERO + r"|nego|niega|descarta|abc|contraloria|estados de emergencia|alcances|que se trata|advierten|califico|quintero|uribe|evaluan|solicitan|piden"},
     "crisis_gabinete": {"es": "Crisis de gabinete", "en": "Cabinet crisis",
         "semillas": ["presidente pide la renuncia protocolaria a todo su gabinete", "crisis ministerial en el gobierno", "revolcon en el gabinete"],
         "tema": r"gabinete|ministros|ministerial", "accion": r"renuncia protocolaria|crisis|remezon|revolcon|cambio de gabinete|nuevos ministros|salen|salida",
@@ -123,8 +122,8 @@ TIPOS = {
     "eeuu_castigo": {"es": "Aranceles, sanciones o descertificación de EE. UU. a Colombia", "en": "US tariffs, sanctions or decertification on Colombia",
         "semillas": ["estados unidos impone aranceles a colombia", "estados unidos descertifica a colombia en la lucha antidrogas",
                      "estados unidos sanciona al presidente de colombia", "trump anuncia aranceles a los productos colombianos"],
-        "tema": r"arancel|descertific|sancion|ofac|lista clinton", "accion": r"colombia|petro|colombian",
-        "excluir": PROYECCION + r"|levanta|elimina|china|mexico|europ|venezuel"},
+        "tema": r"arancel|descertific|sancion|ofac|lista clinton", "accion": r"(trump|estados unidos|ee uu|eeuu|washington|casa blanca).*(colombia|petro)|(colombia|petro).*(trump|estados unidos|ee uu|eeuu|washington)",
+        "excluir": PROYECCION + r"|levanta|elimina|china|mexico|europ|venezuel|ecuador|brasil|omc|preferencial"},
 }
 
 
@@ -214,12 +213,12 @@ def placebo(a: pd.Series, dias: pd.DatetimeIndex, reps=5000) -> dict:
 
 
 def main():
-    mk = palabras.panel_mercado()
+    mk = palabras.panel_mercado(INICIO_EVENTOS)
     mk["trm"] = pd.read_csv(RAIZ / "datos_publicos" / "trm.csv", parse_dates=["fecha"]).set_index("fecha")["trm"].reindex(mk.index)
     controles = [c for c in palabras.CONTROLES if c in mk and c != "r_ayer"]
     d = prensa_nlp.cargar()
     d = d.join(prensa_nlp.ventanas(d["fecha_hora"], mk.index)).dropna(subset=["dia"])
-    d = d[d["dia"] >= pd.Timestamp(palabras.INICIO)]
+    d = d[d["dia"] >= pd.Timestamp(INICIO_EVENTOS)]
     c = clasificar(candidatos(d))
     ev = eventos(c, mk.index)
     reac = anormal(mk, controles, -1, 1)

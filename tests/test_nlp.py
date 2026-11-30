@@ -131,3 +131,9 @@ def test_fechas_confiables_descarta_la_actualizacion_masiva():
     d = pd.DataFrame({"url": [f"https://x.co/a/titulo-{1000 + i}" for i in range(n)], "fecha_hora": f})
     ok = prensa_nlp.fechas_confiables(d)
     assert not ok.iloc[150:350].any() and ok.iloc[1000:].all()
+
+
+def test_lo_anterior_al_mercado_no_cae_en_el_primer_dia():
+    habiles = pd.bdate_range("2017-02-01", periods=5)
+    v = prensa_nlp.ventanas(pd.Series(pd.to_datetime(["2015-06-01 10:00", "2017-02-01 07:00"])), habiles)
+    assert pd.isna(v["dia"].iloc[0]) and v["dia"].iloc[1] == habiles[0]
