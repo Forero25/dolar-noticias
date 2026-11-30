@@ -2,7 +2,7 @@ name: Lenguaje (NLP)
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   nlp:
     runs-on: ubuntu-latest
@@ -16,15 +16,12 @@ jobs:
       - uses: actions/cache/restore@v4
         with: {path: datos, key: "datos-nlp-${{ github.run_id }}", restore-keys: "datos-"}
       - run: pip install -r requirements.txt && pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install sentence-transformers
-      - run: python nlp/prueba_discursos.py
-        continue-on-error: true
       - run: python nlp/corpus.py
       - run: cd nlp && python temas.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: datos-nlp
-          path: |
-            datos_nlp/terminos_dia.parquet
-            datos_nlp/temas_dia.parquet
-            datos_nlp/temas.json
-          retention-days: 7
+      - run: python nlp/palabras.py
+      - name: Guardar resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resultados/nlp.json resultados/temas.json nlp/centroides.npy
+          git diff --cached --quiet || (git commit -m "Resultados de lenguaje (NLP)" && git pull --rebase -X theirs && git push)

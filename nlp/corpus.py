@@ -45,8 +45,8 @@ def leer() -> pd.DataFrame:
     return d.sort_values(["fecha", "texto"], ignore_index=True)
 
 
-def terminos_por_dia(d: pd.DataFrame) -> pd.DataFrame:
-    vec = CountVectorizer(binary=True, ngram_range=(1, 2), min_df=MIN_TITULARES, stop_words=sorted(VACIAS),
+def terminos_por_dia(d: pd.DataFrame, min_titulares: int = MIN_TITULARES) -> pd.DataFrame:
+    vec = CountVectorizer(binary=True, ngram_range=(1, 2), min_df=min_titulares, stop_words=sorted(VACIAS),
                           token_pattern=r"(?u)\b[a-z]{3,}\b")
     X = vec.fit_transform(d["texto"])
     dias, inv = np.unique(d["fecha"].to_numpy(), return_inverse=True)
@@ -56,12 +56,19 @@ def terminos_por_dia(d: pd.DataFrame) -> pd.DataFrame:
     return t
 
 
+PRESIDENTES = r"\b(?:petro|duque|santos|president|presidente)\b"
+
+
 def main():
     SALIDA.mkdir(exist_ok=True)
     d = leer()
     d.to_parquet(SALIDA / "titulares.parquet", index=False)
     t = terminos_por_dia(d)
     t.to_parquet(SALIDA / "terminos_dia.parquet", index=False)
+    # Solo los titulares que nombran al presidente (de turno o no): ¿qué palabras junto a él mueven el dólar?
+    p = d[d["texto"].str.contains(PRESIDENTES, regex=True)].reset_index(drop=True)
+    terminos_por_dia(p, min_titulares=60).to_parquet(SALIDA / "terminos_presidente_dia.parquet", index=False)
+    print(f"titulares que nombran al presidente: {len(p):,}")
     print(f"titulares únicos por día: {len(d):,} · días: {d.fecha.nunique():,} · términos: {t.termino.nunique():,}")
     print(d.idioma.value_counts().to_dict())
 
