@@ -1,21 +1,31 @@
-"""Sondeo (una petición por recurso): ¿qué medios económicos colombianos publican mapas del sitio (sitemaps)
-con el historial de sus artículos? Solo se lee robots.txt y el índice de sitemaps que el propio robots.txt anuncia."""
+"""Sondeo (pocas peticiones): estructura de los mapas del sitio de La República y Portafolio."""
+import gzip
 import re
 
 import requests
 
-MEDIOS = ["https://www.larepublica.co", "https://www.portafolio.co", "https://www.valoraanalitik.com", "https://www.eltiempo.com",
-          "https://www.elespectador.com", "https://www.semana.com", "https://www.dinero.com", "https://www.bloomberglinea.com"]
 UA = {"User-Agent": "Mozilla/5.0 (compatible; dolar-noticias/1.0; +https://github.com/Forero25/dolar-noticias)"}
-for m in MEDIOS:
-    try:
-        r = requests.get(m + "/robots.txt", headers=UA, timeout=30)
-        mapas = re.findall(r"(?im)^sitemap:\s*(\S+)", r.text)
-        dis = [l for l in r.text.splitlines() if l.lower().startswith("disallow")][:6]
-        print(f"=== {m} robots {r.status_code} · sitemaps: {mapas[:6]} · {dis}")
-        for s in mapas[:2]:
-            q = requests.get(s, headers=UA, timeout=30)
-            locs = re.findall(r"<loc>\s*([^<]+?)\s*</loc>", q.text)
-            print(f"   {s} -> {q.status_code}, {len(locs)} entradas; primeras: {locs[:4]}; últimas: {locs[-3:]}")
-    except Exception as e:  # noqa: BLE001
-        print(f"=== {m} -> error {type(e).__name__}")
+
+
+def get(u):
+    r = requests.get(u, headers=UA, timeout=60)
+    b = r.content
+    if b[:2] == b"\x1f\x8b":
+        b = gzip.decompress(b)
+    return r.status_code, b.decode("utf-8", "replace")
+
+
+st, idx = get("https://www.larepublica.co/sitemapindex")
+locs = re.findall(r"<loc>\s*([^<]+?)\s*</loc>", idx)
+print("LR índice:", st, len(locs), locs[-5:])
+for u in (locs[1], locs[-1]):
+    st, x = get(u)
+    n = len(re.findall(r"<url>", x))
+    print(f"LR {u} -> {st}, {n} urls\n{x[:1500]}\n")
+st, idx = get("https://www.portafolio.co/sitemap-index.xml")
+locs = re.findall(r"<loc>\s*([^<]+?)\s*</loc>", idx)
+print("PF índice:", st, len(locs), [l for l in locs if "tag" not in l][:30])
+art = [l for l in locs if "tag" not in l and "news" not in l and "images" not in l and "videos" not in l]
+if art:
+    st, x = get(art[-1])
+    print(f"PF {art[-1]} -> {st}, {len(re.findall('<url>', x))} urls\n{x[:1500]}")
