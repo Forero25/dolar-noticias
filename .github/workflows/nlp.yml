@@ -6,7 +6,7 @@ permissions:
 jobs:
   nlp:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}
@@ -15,6 +15,9 @@ jobs:
       # Solo lee la caché del flujo de datos (los titulares no se versionan)
       - uses: actions/cache/restore@v4
         with: {path: datos, key: "datos-nlp-${{ github.run_id }}", restore-keys: "datos-"}
+      # Titulares de la prensa económica (los baja el flujo «Prensa»)
+      - uses: actions/cache/restore@v4
+        with: {path: datos/prensa, key: "prensa-nlp-${{ github.run_id }}", restore-keys: "prensa-"}
       - run: pip install -r requirements.txt && pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install sentence-transformers
       - run: python nlp/corpus.py
       - run: cd nlp && python temas.py
