@@ -66,3 +66,27 @@ def test_mes_del_mapa_del_sitio():
 def test_hora_de_bogota():
     x = prensa.a_bogota(pd.Series(["2026-11-01T01:11-05:00", "2026-11-01T14:00:00Z"]))
     assert str(x.iloc[0]) == "2026-11-01 01:11:00" and str(x.iloc[1]) == "2026-11-01 09:00:00"
+
+
+import prensa_nlp  # noqa: E402
+
+
+def test_ventanas_del_mercado():
+    habiles = pd.bdate_range("2026-11-02", "2026-11-13")  # lunes 2 a viernes 13
+    ts = pd.Series(pd.to_datetime(["2026-11-03 07:30", "2026-11-03 10:00", "2026-11-03 15:00", "2026-11-07 11:00", "2026-11-06 14:00"]))
+    v = prensa_nlp.ventanas(ts, habiles)
+    assert list(v["ventana"]) == ["antes", "durante", "antes", "antes", "antes"]
+    assert [str(x.date()) for x in v["dia"]] == ["2026-11-03", "2026-11-03", "2026-11-04", "2026-11-09", "2026-11-09"]
+
+
+def test_log_odds_separa_las_palabras():
+    a = pd.Series({"dispara": 80, "sube": 60, "mercado": 50})
+    b = pd.Series({"cae": 70, "baja": 50, "mercado": 50})
+    r = prensa_nlp.log_odds(a, b, (a.add(b, fill_value=0)) * 0.1, top=2)
+    assert r["alza"][0]["termino"] == "dispara" and r["baja"][0]["termino"] == "cae"
+
+
+def test_detecta_titulares_de_mercado_y_del_presidente():
+    assert prensa_nlp.MERCADO.search("dolar cierra al alza por tensiones")
+    assert not prensa_nlp.MERCADO.search("gobierno radica reforma pensional")
+    assert prensa_nlp.PRESIDENTE.search("petro anuncia nueva reforma")
