@@ -42,19 +42,39 @@ Primero se intentó con la API de búsqueda de GDELT (tono por tema en texto lib
 
 GitHub Actions baja los datos y corre todo cada día hábil (`.github/workflows/datos.yml`). Los resultados quedan en `resultados/evaluacion.json`.
 
-## Lenguaje: qué palabras mueven el dólar (`nlp/`)
+## Qué mueve el dólar: guía de eventos (`nlp/guia_eventos.py`)
 
-- **Corpus.** 348,287 titulares de La República (2012-2026), tomados de los mapas del sitio que el medio publica para los buscadores (`ingesta/prensa.py`, flujo «Prensa»), con hora de publicación. También los 217.000 titulares internacionales de GDELT. Los textos quedan en la caché de GitHub Actions; el repositorio publica solo resultados agregados.
-- **Reloj del mercado.** La TRM promedia lo negociado entre las 8:00 a. m. y la 1:00 p. m. Cada titular se asigna al primer día cuya negociación aún no empezaba; los titulares que reportan el propio mercado se separan (su cierre anticipa mecánicamente el promedio del día siguiente).
-- **Diccionario del dólar.** Log-odds con prior de Dirichlet (Monroe, Colaresi y Quinn, 2008): palabras de los titulares de mercado en días de alza frente a días de baja.
-- **Palabra por palabra.** Una regresión por término (1.901 en La República) con controles de mercados globales, errores de Newey-West, Benjamini-Hochberg y un placebo de fechas barajadas dentro de cada año.
-- **Palabras vigiladas** fijadas de antemano (Petro, reforma tributaria, fracking, calificación…), reportadas siempre.
-- **Temas por significado.** sentence-transformers (`paraphrase-multilingual-MiniLM-L12-v2`) y k-medias en 30 temas, con centros fijos en `nlp/centroides_prensa.npy`.
-- **Pronóstico.** Ridge con mercados del día contra ridge con mercados y palabras, origen móvil desde 2020, Diebold-Mariano.
+Corpus: 264,235 titulares de La República con hora de publicación, tomados de los mapas del sitio que el medio publica para los buscadores (`ingesta/prensa.py`, flujo «Prensa»). Los textos quedan en la caché de GitHub Actions; el repositorio publica solo resultados.
 
-Resultado: ninguna palabra pasa la corrección por pruebas múltiples para el tamaño del movimiento (el placebo deja pasar 1.0 en promedio), y una para la dirección (placebo: 0.3). Agregar palabras al pronóstico sube el error 15.5 %. La única señal es el tema de elecciones y política, asociado a movimientos algo más grandes. Resultados en `resultados/prensa_nlp.json` y `resultados/nlp.json`.
+1. **Tipos de evento fijados de antemano** (17): calificación, ministro de Hacienda, regla fiscal, reformas tributarias, Banco de la República, Fed, exploración petrolera, Ecopetrol, constituyente o emergencia, gabinete, paros, elecciones y castigos de EE. UU.
+2. **Detección por significado.** Filtro de tema y de acción con exclusiones (pronósticos, opiniones, otros países) y similitud de coseno con frases semilla en `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` (umbral 0.66). Un evento es el primer titular de una racha de 10 días hábiles.
+3. **Validación manual** (`nlp/validacion_manual.json`): 138 de 165 titulares revisados eran el evento correcto (84%).
+4. **Fechas confiables.** El mapa del sitio trae la última modificación: se descartan los días de actualización masiva y los artículos cuya fecha se aleja de la de sus vecinos en número; los titulares anteriores a los datos de mercado no se asignan a ningún día.
+5. **Reacción.** Cambio de la TRM entre el día hábil anterior y el siguiente, menos lo que explican los mercados globales en la misma ventana; placebo de 5.000 grupos de días al azar de los mismos años; Benjamini-Hochberg entre tipos; ventanas antes y después.
 
-Los discursos del presidente no se incluyeron: los sitios de la Presidencia no responden desde los servidores de GitHub Actions.
+| Tipo | Eventos | Cambio (pb) | Tamaño vs. normal | p / q dirección | p / q tamaño |
+|---|---|---|---|---|---|
+| Resultado de elección presidencial | 3 | -77 | 4.3 | 0.301 / 0.732 | 0.000 / 0.003 |
+| Sale el ministro de Hacienda | 8 | +61 | 1.8 | 0.115 / 0.390 | 0.038 / 0.160 |
+| Crisis de gabinete | 11 | +85 | 1.6 | 0.008 / 0.129 | 0.035 / 0.160 |
+| Aranceles, sanciones o descertificación de EE. UU. a Colombia | 15 | -32 | 1.5 | 0.225 / 0.636 | 0.028 / 0.160 |
+| Rebajan la calificación de Colombia | 17 | +8 | 1.2 | 0.697 / 0.925 | 0.077 / 0.253 |
+| Paro nacional o protestas masivas | 8 | +23 | 1.4 | 0.510 / 0.925 | 0.089 / 0.253 |
+| Se suspende o flexibiliza la regla fiscal | 4 | +89 | 1.2 | 0.041 / 0.232 | 0.225 / 0.382 |
+| Radican una reforma tributaria | 21 | +36 | 1.1 | 0.091 / 0.388 | 0.206 / 0.382 |
+| El Banco de la República baja tasas | 20 | -13 | 1.0 | 0.495 / 0.925 | 0.177 / 0.382 |
+| Cambio en la cúpula de Ecopetrol | 3 | +14 | 1.5 | 0.830 / 0.925 | 0.205 / 0.382 |
+| El Banco de la República sube tasas | 25 | +4 | 1.3 | 0.846 / 0.925 | 0.254 / 0.393 |
+| La Fed baja tasas | 6 | -74 | 1.0 | 0.033 / 0.232 | 0.347 / 0.492 |
+| Se frena la exploración petrolera o el fracking | 10 | -13 | 1.1 | 0.687 / 0.925 | 0.381 / 0.498 |
+| Mejoran la calificación o la perspectiva | 2 | -2 | 0.6 | 0.961 / 0.961 | 0.545 / 0.580 |
+| Se hunde o retiran una reforma tributaria | 7 | +6 | 0.9 | 0.871 / 0.925 | 0.544 / 0.580 |
+| La Fed sube tasas | 10 | +13 | 0.9 | 0.652 / 0.925 | 0.546 / 0.580 |
+| Constituyente, expropiación o emergencia económica | 25 | -4 | 1.0 | 0.824 / 0.925 | 0.583 / 0.583 |
+
+Solo las elecciones presidenciales pasan la corrección completa (q < 0,1). Resultados en `resultados/eventos.json`.
+
+Antes de los eventos se probó palabra por palabra (`nlp/palabras.py`, `nlp/prensa_nlp.py`): ninguna palabra pasa la corrección ni supera al placebo. Los discursos del presidente no se incluyeron: los sitios de la Presidencia no responden desde los servidores de GitHub Actions.
 
 ## Lo que este proyecto no hace
 
