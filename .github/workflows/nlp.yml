@@ -1,0 +1,30 @@
+name: Lenguaje (NLP)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nlp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      # Solo lee la caché del flujo de datos (los titulares no se versionan)
+      - uses: actions/cache/restore@v4
+        with: {path: datos, key: "datos-nlp-${{ github.run_id }}", restore-keys: "datos-"}
+      - run: pip install -r requirements.txt && pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install sentence-transformers
+      - run: python nlp/prueba_discursos.py
+        continue-on-error: true
+      - run: python nlp/corpus.py
+      - run: cd nlp && python temas.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: datos-nlp
+          path: |
+            datos_nlp/terminos_dia.parquet
+            datos_nlp/temas_dia.parquet
+            datos_nlp/temas.json
+          retention-days: 7

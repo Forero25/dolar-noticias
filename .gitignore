@@ -1,3 +1,4 @@
 datos/
 __pycache__/
 .pytest_cache/
+datos_nlp/
