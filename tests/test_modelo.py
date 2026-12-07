@@ -74,3 +74,20 @@ def test_sin_mirar_el_futuro():
     d = sintetico(0.0, semilla=2)
     assert d["y1"].iloc[10] == pytest.approx(np.log(d["trm"].iloc[11] / d["trm"].iloc[10]))
     assert d["trm_r1"].iloc[10] == pytest.approx(np.log(d["trm"].iloc[10] / d["trm"].iloc[9]))
+
+
+def test_intervalos_conformales_sin_mirar_el_futuro():
+    """Con errores N(0, 1), el intervalo del 90 % mide 2·1,645 y cubre ~90 %. El ancho de cada día solo usa
+    errores ya conocidos: cambiar el último resultado no puede cambiar ningún ancho."""
+    rng = np.random.default_rng(1)
+    y = rng.normal(size=3000)
+    pred = y + rng.normal(size=3000)
+    r = ev.intervalos_conformales(y, pred, h=1)
+    assert r["n"] == 3000 - 250 - 1
+    assert r["cobertura"] == pytest.approx(0.9, abs=0.02)
+    assert r["ancho_medio"] == pytest.approx(2 * 1.645, rel=0.05)
+    y2 = y.copy()
+    y2[-1] += 100
+    r2 = ev.intervalos_conformales(y2, pred, h=1)
+    assert r2["ancho_medio"] == r["ancho_medio"] and r2["cobertura"] < r["cobertura"]
+    assert ev.intervalos_conformales(y[:200], pred[:200], h=1)["cobertura"] is None  # sin historia suficiente
