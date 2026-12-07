@@ -32,3 +32,19 @@ def test_alinea_el_cierre_fechado_un_dia_despues():
     r = promedio.comparar(trm, desplazado, desde="2010-01-01")
     assert r["desfase_cierre_dias"] == 1
     assert abs(r["cierre"]["autocorrelacion_1"]) < 0.05 and r["correlacion_trm_cierre_mismo_dia"] > 0.5
+
+
+def test_bootstrap_por_bloques_de_la_autocorrelacion():
+    """La banda del 95 % se remuestrea por bloques para conservar la dependencia: con un AR(1) de 0,25 debe
+    contener 0,25 y excluir el cero; con ruido independiente debe contener el cero y medir ~2·1,96/√n."""
+    rng = np.random.default_rng(0)
+    n = 1500
+    e = rng.normal(size=n)
+    x = np.zeros(n)
+    for i in range(1, n):
+        x[i] = 0.25 * x[i - 1] + e[i]
+    lo, hi = promedio.bootstrap_bloques(x, n=500)
+    assert lo < 0.25 < hi and lo > 0
+    lo, hi = promedio.bootstrap_bloques(e, n=500)
+    assert lo < 0 < hi
+    assert hi - lo == pytest.approx(2 * 1.96 / np.sqrt(n), rel=0.25)
