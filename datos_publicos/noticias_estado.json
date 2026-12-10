@@ -1,7 +1,7 @@
 {
   "fuente": "GDELT 1.0, archivos diarios de eventos",
   "completo": true,
-  "hasta": "2026-12-08",
+  "hasta": "2026-12-09",
   "dias_sin_archivo": [
     "2022-11-10",
     "2023-03-23",
@@ -24,5 +24,5 @@
     "2025-06-30",
     "2025-07-01"
   ],
-  "filas": 18035
+  "filas": 18040
 }
