@@ -74,15 +74,15 @@ Corpus: 264.969 titulares de La República (corrida del 7 de diciembre de 2026) 
 
 Solo las elecciones presidenciales pasan la corrección completa (q < 0,1). Resultados en `resultados/eventos.json`, que el flujo «Prensa» recalcula cada semana con los titulares nuevos; el placebo tiene semilla fija, pero sortea entre días que siguen sumándose, así que los valores p pueden moverse en el segundo o tercer decimal de una semana a otra.
 
-Antes de los eventos se probó palabra por palabra (`nlp/palabras.py`, `nlp/prensa_nlp.py`): ninguna palabra pasa la corrección ni supera al placebo. Los discursos del presidente no se incluyeron: los sitios de la Presidencia no responden desde los servidores de GitHub Actions.
+Antes de los eventos se probó palabra por palabra (`nlp/palabras.py`, `nlp/prensa_nlp.py`, resultados en `resultados/prensa_nlp.json`; corrida con titulares hasta el 4 de diciembre de 2026). De 1.883 palabras y pares de palabras, ninguna se asocia con movimientos más grandes del dólar: 0 pasan la corrección por pruebas múltiples, frente a 1,5 en promedio con fechas barajadas al azar. En la dirección pasa una sola («ministro», q = 0,051), y con fechas barajadas también llega a pasar una por azar: no alcanza para hablar de una señal. Los discursos del presidente no se incluyeron: los sitios de la Presidencia no responden desde los servidores de GitHub Actions.
 
 ## Lo que este proyecto no hace
 
 - **No es una recomendación de inversión ni de cobertura cambiaria.** Mide qué tan bien se habría pronosticado en el pasado.
 - **No promete ganarle al paseo aleatorio.** Si las noticias no ayudan, el resultado lo dice.
-- **No lee la prensa colombiana.** El 98 % de los titulares con texto vienen de enlaces en inglés: es la mirada de la prensa internacional. Los diccionarios de temas y tono son listas de palabras, no un modelo de lenguaje.
+- **Lee una sola fuente de prensa colombiana, y solo sus titulares.** La guía de eventos y el análisis palabra por palabra usan los titulares de La República; otros medios podrían cubrir otros hechos o fecharlos distinto. En los titulares que vienen de GDELT, el 98 % de los que tienen texto son enlaces en inglés: es la mirada de la prensa internacional, y ahí los temas y el tono salen de diccionarios propios (listas de palabras), no de un modelo de lenguaje.
 - **No lee los artículos completos.** Usa la codificación que GDELT hace de las noticias (tipo de hecho, tono, menciones); los errores de esa codificación pasan al modelo.
-- **No publica precios de mercado.** Solo la TRM (dato abierto oficial) y las series de noticias de GDELT quedan en el repositorio; el resto se descarga en cada corrida.
+- **No publica precios de mercado ni textos de prensa.** Solo la TRM (dato abierto oficial), las series de noticias de GDELT y el conteo diario de titulares por medio (`datos_publicos/prensa_resumen.csv`) quedan en el repositorio; los titulares de La República viven en la caché de GitHub Actions y el resto se descarga en cada corrida.
 - **El cierre de Yahoo no es oficial.** Se usa solo para la comparación con la TRM; Yahoo lo fecha un día después de la sesión y el código corrige ese desfase.
 - **No explica causas.** Un tono negativo que antecede a una devaluación puede reflejar lo que ya estaba pasando.
 
@@ -93,8 +93,13 @@ pip install -r requirements.txt
 pytest
 python ingesta/trm.py && python ingesta/mercados.py && python ingesta/noticias.py
 python analisis/correr.py
+
+# Prensa colombiana (titulares de La República; el modelo de lenguaje necesita torch y sentence-transformers)
+python ingesta/prensa.py
+python nlp/corpus.py && (cd nlp && python temas.py) && python nlp/palabras.py && python nlp/prensa_nlp.py
+python nlp/guia_eventos.py
 ```
 
 ## Licencias
 
-TRM: datos abiertos del Gobierno de Colombia. Eventos de noticias: The GDELT Project, uso libre con atribución. FRED: Federal Reserve Bank of St. Louis. Código bajo licencia MIT.
+TRM: datos abiertos del Gobierno de Colombia. Eventos de noticias: The GDELT Project, uso libre con atribución. Titulares: La República; no se redistribuyen, solo se publican resultados agregados. FRED: Federal Reserve Bank of St. Louis. Código bajo licencia MIT.
