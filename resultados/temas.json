@@ -1,7 +1,7 @@
 [
  {
   "tema": 22,
-  "titulares": 10799,
+  "titulares": 10806,
   "terminos": [
    "venezuela",
    "maduro",
@@ -19,7 +19,7 @@
  },
  {
   "tema": 4,
-  "titulares": 9636,
+  "titulares": 9657,
   "terminos": [
    "cocaine",
    "drug",
@@ -37,7 +37,7 @@
  },
  {
   "tema": 34,
-  "titulares": 9026,
+  "titulares": 9038,
   "terminos": [
    "colombia",
    "colombian",
@@ -55,7 +55,7 @@
  },
  {
   "tema": 2,
-  "titulares": 7174,
+  "titulares": 7192,
   "terminos": [
    "colombia",
    "exports",
@@ -66,14 +66,14 @@
    "ecopetrol",
    "cannabis",
    "colombias",
-   "production",
    "export",
+   "production",
    "gas"
   ]
  },
  {
   "tema": 12,
-  "titulares": 7141,
+  "titulares": 7151,
   "terminos": [
    "colombia",
    "colombias",
@@ -91,7 +91,7 @@
  },
  {
   "tema": 24,
-  "titulares": 6782,
+  "titulares": 6787,
   "terminos": [
    "election",
    "presidential",
@@ -109,7 +109,7 @@
  },
  {
   "tema": 3,
-  "titulares": 6723,
+  "titulares": 6730,
   "terminos": [
    "migrants",
    "border",
@@ -120,14 +120,14 @@
    "migration",
    "mexico",
    "illegal",
-   "darien",
    "travel",
+   "darien",
    "deportation"
   ]
  },
  {
   "tema": 36,
-  "titulares": 6562,
+  "titulares": 6565,
   "terminos": [
    "peace",
    "peace talks",
@@ -145,7 +145,7 @@
  },
  {
   "tema": 23,
-  "titulares": 6495,
+  "titulares": 6506,
   "terminos": [
    "gold",
    "mining",
@@ -163,7 +163,7 @@
  },
  {
   "tema": 9,
-  "titulares": 6466,
+  "titulares": 6477,
   "terminos": [
    "rights",
    "human",
@@ -181,7 +181,7 @@
  },
  {
   "tema": 26,
-  "titulares": 6308,
+  "titulares": 6323,
   "terminos": [
    "colombian",
    "colombia",
@@ -190,8 +190,8 @@
    "prison",
    "arrest",
    "hostage",
-   "release",
    "arrests",
+   "release",
    "ecuador",
    "freed",
    "farc"
@@ -199,7 +199,7 @@
  },
  {
   "tema": 25,
-  "titulares": 6126,
+  "titulares": 6132,
   "terminos": [
    "colombia",
    "coronavirus",
@@ -217,7 +217,7 @@
  },
  {
   "tema": 33,
-  "titulares": 5842,
+  "titulares": 5845,
   "terminos": [
    "global",
    "market",
@@ -234,26 +234,8 @@
   ]
  },
  {
-  "tema": 11,
-  "titulares": 5793,
-  "terminos": [
-   "trump",
-   "donald",
-   "donald trump",
-   "trumps",
-   "president",
-   "tariffs",
-   "white house",
-   "white",
-   "petro",
-   "trump says",
-   "house",
-   "says"
-  ]
- },
- {
   "tema": 21,
-  "titulares": 5776,
+  "titulares": 5819,
   "terminos": [
    "rebels",
    "colombia",
@@ -270,8 +252,26 @@
   ]
  },
  {
+  "tema": 11,
+  "titulares": 5799,
+  "terminos": [
+   "trump",
+   "donald",
+   "donald trump",
+   "trumps",
+   "president",
+   "tariffs",
+   "white house",
+   "white",
+   "petro",
+   "trump says",
+   "house",
+   "says"
+  ]
+ },
+ {
   "tema": 15,
-  "titulares": 5755,
+  "titulares": 5768,
   "terminos": [
    "climate",
    "biodiversity",
@@ -289,7 +289,7 @@
  },
  {
   "tema": 18,
-  "titulares": 5651,
+  "titulares": 5660,
   "terminos": [
    "wire",
    "life",
@@ -307,7 +307,7 @@
  },
  {
   "tema": 7,
-  "titulares": 5608,
+  "titulares": 5618,
   "terminos": [
    "president",
    "colombias",
@@ -325,7 +325,7 @@
  },
  {
   "tema": 17,
-  "titulares": 5585,
+  "titulares": 5593,
   "terminos": [
    "latin",
    "latin america",
@@ -343,7 +343,7 @@
  },
  {
   "tema": 27,
-  "titulares": 5434,
+  "titulares": 5444,
   "terminos": [
    "dead",
    "colombia",
@@ -361,7 +361,7 @@
  },
  {
   "tema": 35,
-  "titulares": 5414,
+  "titulares": 5427,
   "terminos": [
    "sofia",
    "vergara",
@@ -379,7 +379,7 @@
  },
  {
   "tema": 5,
-  "titulares": 5102,
+  "titulares": 5108,
   "terminos": [
    "venezuelan",
    "venezuelans",
@@ -397,7 +397,7 @@
  },
  {
   "tema": 20,
-  "titulares": 4936,
+  "titulares": 4945,
   "terminos": [
    "art",
    "festival",
@@ -415,7 +415,7 @@
  },
  {
   "tema": 37,
-  "titulares": 4760,
+  "titulares": 4773,
   "terminos": [
    "military",
    "war",
@@ -433,7 +433,7 @@
  },
  {
   "tema": 39,
-  "titulares": 4725,
+  "titulares": 4736,
   "terminos": [
    "week",
    "day",
@@ -451,7 +451,7 @@
  },
  {
   "tema": 38,
-  "titulares": 4689,
+  "titulares": 4706,
   "terminos": [
    "police",
    "arrested",
@@ -469,7 +469,7 @@
  },
  {
   "tema": 28,
-  "titulares": 4575,
+  "titulares": 4582,
   "terminos": [
    "money",
    "corruption",
@@ -487,7 +487,7 @@
  },
  {
   "tema": 10,
-  "titulares": 4337,
+  "titulares": 4346,
   "terminos": [
    "murder",
    "man",
@@ -505,7 +505,7 @@
  },
  {
   "tema": 13,
-  "titulares": 4283,
+  "titulares": 4303,
   "terminos": [
    "plane",
    "airlines",
@@ -523,7 +523,7 @@
  },
  {
   "tema": 1,
-  "titulares": 4247,
+  "titulares": 4254,
   "terminos": [
    "panama",
    "argentina",
@@ -541,7 +541,7 @@
  },
  {
   "tema": 8,
-  "titulares": 3929,
+  "titulares": 3932,
   "terminos": [
    "foo",
    "foo fighters",
@@ -559,7 +559,7 @@
  },
  {
   "tema": 6,
-  "titulares": 3905,
+  "titulares": 3908,
   "terminos": [
    "netflix",
    "film",
@@ -577,7 +577,7 @@
  },
  {
   "tema": 32,
-  "titulares": 3863,
+  "titulares": 3867,
   "terminos": [
    "family",
    "fiance",
@@ -595,7 +595,7 @@
  },
  {
   "tema": 29,
-  "titulares": 3678,
+  "titulares": 3701,
   "terminos": [
    "haiti",
    "assassination",
@@ -613,7 +613,7 @@
  },
  {
   "tema": 31,
-  "titulares": 3610,
+  "titulares": 3613,
   "terminos": [
    "coffee",
    "food",
@@ -631,7 +631,7 @@
  },
  {
   "tema": 30,
-  "titulares": 3519,
+  "titulares": 3522,
   "terminos": [
    "pope",
    "francis",
@@ -649,7 +649,7 @@
  },
  {
   "tema": 14,
-  "titulares": 3477,
+  "titulares": 3483,
   "terminos": [
    "meeting",
    "secretary",
@@ -667,7 +667,7 @@
  },
  {
   "tema": 16,
-  "titulares": 3393,
+  "titulares": 3395,
   "terminos": [
    "prince",
    "harry",
@@ -680,12 +680,12 @@
    "liverpool",
    "markle prince",
    "tour",
-   "meghan markles"
+   "markles"
   ]
  },
  {
   "tema": 19,
-  "titulares": 3255,
+  "titulares": 3257,
   "terminos": [
    "israel",
    "gaza",
@@ -703,7 +703,7 @@
  },
  {
   "tema": 0,
-  "titulares": 3071,
+  "titulares": 3079,
   "terminos": [
    "aid",
    "humanitarian",
