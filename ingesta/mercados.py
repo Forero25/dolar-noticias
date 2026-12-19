@@ -18,14 +18,48 @@ FRED = {"DCOILBRENTEU": "brent", "DTWEXBGS": "dolar_amplio", "DGS10": "tesoro_10
 YAHOO = {"CLP=X": "usd_clp", "PEN=X": "usd_pen", "EMB": "bonos_emergentes", "COP=X": "usd_cop_cierre"}
 
 
-def fred(serie: str) -> pd.Series:
-    for intento in range(4):
-        r = requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": serie}, timeout=60)
-        if r.ok:
-            d = pd.read_csv(io.StringIO(r.text), na_values=".")
-            return d.set_index(pd.to_datetime(d.iloc[:, 0])).iloc[:, 1].astype(float)
-        time.sleep(2 ** intento)
-    sys.exit(f"FRED no respondió para {serie}")
+INTENTOS = 6
+
+
+def _leer_fred(texto: str, serie: str) -> pd.Series:
+    """Lee el CSV de FRED; si la respuesta no tiene la forma esperada (por ejemplo, una página de mantenimiento
+    con estado 200), lanza ValueError para que cuente como intento fallido y no como datos."""
+    d = pd.read_csv(io.StringIO(texto), na_values=".")
+    if d.shape[1] != 2 or d.columns[1] != serie or d.empty:
+        raise ValueError(f"respuesta de FRED sin la forma esperada para {serie}")
+    return d.set_index(pd.to_datetime(d.iloc[:, 0])).iloc[:, 1].astype(float)
+
+
+def fred(serie: str) -> pd.Series | None:
+    """Baja una serie de FRED con reintentos (errores HTTP, de red o de formato). Devuelve None si no lo logra."""
+    for intento in range(INTENTOS):
+        try:
+            r = requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": serie}, timeout=60)
+            if r.ok:
+                return _leer_fred(r.text, serie)
+            motivo = f"HTTP {r.status_code}"
+        except (requests.RequestException, ValueError) as e:
+            motivo = type(e).__name__
+        print(f"FRED {serie}: intento {intento + 1} de {INTENTOS} falló ({motivo})")
+        if intento < INTENTOS - 1:
+            time.sleep(min(2 ** intento * 5, 120))
+    return None
+
+
+def con_respaldo(nuevas: dict, anterior: pd.DataFrame | None) -> dict:
+    """Si una serie de FRED no se pudo bajar, usa la de la corrida anterior (la caché del flujo) y lo avisa.
+    Sin copia anterior no hay respaldo honesto posible: se detiene en vez de guardar una columna vacía."""
+    salida = {}
+    for nombre, s in nuevas.items():
+        if s is not None:
+            salida[nombre] = s
+        elif anterior is not None and nombre in anterior and anterior[nombre].notna().any():
+            print(f"::warning::FRED no respondió para {nombre}: se conserva la serie de la corrida anterior "
+                  f"(hasta {anterior[nombre].last_valid_index().date()})")
+            salida[nombre] = anterior[nombre]
+        else:
+            sys.exit(f"FRED no respondió para {nombre} y no hay copia anterior")
+    return salida
 
 
 def yahoo(t: str) -> pd.Series:
@@ -36,7 +70,9 @@ def yahoo(t: str) -> pd.Series:
 
 
 def main():
-    cols = {nombre: fred(s) for s, nombre in FRED.items()}
+    previo = RAIZ / "datos" / "mercados.parquet"
+    anterior = pd.read_parquet(previo) if previo.exists() else None
+    cols = con_respaldo({nombre: fred(s) for s, nombre in FRED.items()}, anterior)
     cols |= {nombre: yahoo(t) for t, nombre in YAHOO.items()}
     d = pd.DataFrame(cols).sort_index()
     d.index.name = "fecha"
