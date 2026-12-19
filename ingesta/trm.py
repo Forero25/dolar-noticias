@@ -4,21 +4,45 @@ La TRM vigente un día se calcula con las operaciones del día hábil anterior. 
 por el día de las operaciones (el día hábil anterior a la vigencia), que es cuando se conoce el precio:
 así el modelo nunca usa información del futuro.
 """
-import pathlib, time
+import pathlib, sys, time
 
 import pandas as pd
 import requests
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 URL = "https://www.datos.gov.co/resource/32sa-8pi3.json"
+INTENTOS = 6
+
+
+def pagina(salto: int) -> list:
+    """Una página de la API de datos.gov.co. Reintenta con espera creciente los errores de red, los 429 y los 5xx
+    (el 19-dic-2026 un 503 pasajero tumbó la corrida diaria); un 4xx distinto es un error de la consulta y se
+    detiene de una vez, igual que una respuesta que no sea una lista de filas."""
+    params = {"$limit": 50000, "$offset": salto, "$order": "vigenciadesde"}
+    for intento in range(INTENTOS):
+        try:
+            r = requests.get(URL, params=params, timeout=120)
+        except requests.RequestException as e:
+            motivo = type(e).__name__
+        else:
+            if r.ok:
+                lote = r.json()
+                if not isinstance(lote, list):
+                    sys.exit(f"datos.gov.co devolvió algo que no es una lista de filas (salto {salto})")
+                return lote
+            if r.status_code != 429 and r.status_code < 500:
+                sys.exit(f"datos.gov.co rechazó la consulta de la TRM: HTTP {r.status_code}")
+            motivo = f"HTTP {r.status_code}"
+        print(f"TRM: intento {intento + 1} de {INTENTOS} falló ({motivo})")
+        if intento < INTENTOS - 1:
+            time.sleep(min(2 ** intento * 5, 120))
+    sys.exit(f"datos.gov.co no respondió para la TRM tras {INTENTOS} intentos")
 
 
 def descargar() -> pd.DataFrame:
     filas, salto = [], 0
     while True:
-        r = requests.get(URL, params={"$limit": 50000, "$offset": salto, "$order": "vigenciadesde"}, timeout=120)
-        r.raise_for_status()
-        lote = r.json()
+        lote = pagina(salto)
         if not lote:
             break
         filas += lote
