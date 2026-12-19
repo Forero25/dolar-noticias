@@ -28,6 +28,8 @@ Artículo: [ES](https://nicolasforero.pages.dev/escritos/dolar-noticias/) · [EN
 
 La TRM que rige un día se calcula con las operaciones del día hábil anterior; aquí cada valor se fecha el día de las operaciones, para que el modelo nunca use información que no se conocía.
 
+**Si una fuente falla.** La TRM y las series de FRED se piden con reintentos y espera creciente (FRED a veces responde 403 a las corridas de GitHub Actions y un reintento puede pasar). Si aun así no responden, la corrida no se pierde: conserva la TRM publicada en `datos_publicos/trm.csv` o la serie de FRED de la corrida anterior (caché del flujo), y el registro avisa hasta qué fecha llega ese dato. Sin copia anterior, la corrida se detiene. En la TRM, un error de la consulta (un 4xx distinto de 429) o una respuesta que no es una lista de filas también la detienen: no se toman como datos.
+
 Temas: Colombia (como actor o lugar), el gobierno colombiano, Venezuela, Estados Unidos y el mundo entero. Para cada tema y día: tono de la cobertura y escala de Goldstein (cooperación frente a conflicto) ponderados por menciones, participación del tema en todas las menciones del día, y participación de hechos de conflicto, protesta y violencia. Se usan promedios de 7 días y la desviación del tono frente a los 90 días previos.
 
 Primero se intentó con la API de búsqueda de GDELT (tono por tema en texto libre), pero dejó de responder: devuelve "limite sus consultas" incluso a la consulta más pequeña, desde cualquier conexión. Los archivos diarios de eventos siguen publicándose y cubren todo el periodo.
@@ -84,6 +86,7 @@ Antes de los eventos se probó palabra por palabra (`nlp/palabras.py`, `nlp/pren
 - **No lee los artículos completos.** Usa la codificación que GDELT hace de las noticias (tipo de hecho, tono, menciones); los errores de esa codificación pasan al modelo.
 - **No publica precios de mercado ni textos de prensa.** Solo la TRM (dato abierto oficial), las series de noticias de GDELT y el conteo diario de titulares por medio (`datos_publicos/prensa_resumen.csv`) quedan en el repositorio; los titulares de La República viven en la caché de GitHub Actions y el resto se descarga en cada corrida.
 - **El cierre de Yahoo no es oficial.** Se usa solo para la comparación con la TRM; Yahoo lo fecha un día después de la sesión y el código corrige ese desfase.
+- **No garantiza el dato del día.** Cuando datos.gov.co o FRED no responden, la corrida sigue con el último dato disponible de esa fuente (ver «Si una fuente falla»); el aviso queda en el registro de GitHub Actions.
 - **No explica causas.** Un tono negativo que antecede a una devaluación puede reflejar lo que ya estaba pasando.
 
 ## Reproducir
