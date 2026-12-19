@@ -11,7 +11,12 @@ import requests
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 URL = "https://www.datos.gov.co/resource/32sa-8pi3.json"
+SALIDA = RAIZ / "datos_publicos" / "trm.csv"
 INTENTOS = 6
+
+
+class SinRespuesta(Exception):
+    """datos.gov.co no respondió tras todos los intentos (caída del portal, no un error de la consulta)."""
 
 
 def pagina(salto: int) -> list:
@@ -36,7 +41,7 @@ def pagina(salto: int) -> list:
         print(f"TRM: intento {intento + 1} de {INTENTOS} falló ({motivo})")
         if intento < INTENTOS - 1:
             time.sleep(min(2 ** intento * 5, 120))
-    sys.exit(f"datos.gov.co no respondió para la TRM tras {INTENTOS} intentos")
+    raise SinRespuesta(f"datos.gov.co no respondió para la TRM tras {INTENTOS} intentos")
 
 
 def descargar() -> pd.DataFrame:
@@ -61,10 +66,20 @@ def preparar(crudo: pd.DataFrame) -> pd.DataFrame:
     return d[["fecha", "vigencia", "trm"]].reset_index(drop=True)
 
 
-def main():
-    d = preparar(descargar())
-    (RAIZ / "datos_publicos").mkdir(exist_ok=True)
-    d.to_csv(RAIZ / "datos_publicos" / "trm.csv", index=False)
+def main(salida=SALIDA, descargar=descargar):
+    """Si datos.gov.co está caído, conserva la TRM publicada (datos_publicos/trm.csv) con un aviso que dice hasta
+    qué fecha llega, para que el resto de la corrida (mercados, noticias, modelo) no se pierda por la caída; el
+    19-dic-2026 el portal respondió 503 a todos los intentos durante horas. Sin TRM publicada se detiene."""
+    try:
+        d = preparar(descargar())
+    except SinRespuesta as e:
+        if not salida.exists():
+            sys.exit(f"{e} y no hay TRM publicada")
+        anterior = pd.read_csv(salida, parse_dates=["fecha"])
+        print(f"::warning::{e}: se conserva la TRM publicada (hasta {anterior['fecha'].max().date()})")
+        return
+    salida.parent.mkdir(exist_ok=True)
+    d.to_csv(salida, index=False)
     print("TRM:", len(d), "días,", d["fecha"].min().date(), "a", d["fecha"].max().date())
 
 

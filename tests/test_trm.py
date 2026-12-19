@@ -57,7 +57,7 @@ def test_un_400_se_detiene_sin_reintentar(monkeypatch):
 
 def test_se_detiene_tras_agotar_los_intentos(monkeypatch):
     llamadas, esperas = simular(monkeypatch, [Resp(503)] * trm.INTENTOS)
-    with pytest.raises(SystemExit, match="no respondió"):
+    with pytest.raises(trm.SinRespuesta, match="no respondió"):
         trm.pagina(0)
     assert len(llamadas) == trm.INTENTOS and esperas == [5, 10, 20, 40, 80]
 
@@ -66,3 +66,29 @@ def test_una_respuesta_que_no_es_lista_no_se_toma_como_filas(monkeypatch):
     simular(monkeypatch, [Resp(200, {"error": True, "message": "mantenimiento"})])
     with pytest.raises(SystemExit, match="lista"):
         trm.pagina(0)
+
+
+def _caido():
+    raise trm.SinRespuesta("datos.gov.co no respondió para la TRM tras 6 intentos")
+
+
+def test_portal_caido_conserva_la_trm_publicada(tmp_path, capsys):
+    salida = tmp_path / "trm.csv"
+    salida.write_text("fecha,vigencia,trm\n2026-12-17,2026-12-18,3800.0\n2026-12-18,2026-12-19,3810.5\n")
+    antes = salida.read_text()
+    trm.main(salida, descargar=_caido)
+    assert salida.read_text() == antes
+    salida_texto = capsys.readouterr().out
+    assert "::warning::" in salida_texto and "2026-12-18" in salida_texto
+
+
+def test_portal_caido_sin_trm_publicada_se_detiene(tmp_path):
+    with pytest.raises(SystemExit, match="no hay TRM publicada"):
+        trm.main(tmp_path / "trm.csv", descargar=_caido)
+
+
+def test_con_respuesta_reescribe_la_trm(tmp_path):
+    import pandas as pd
+    salida = tmp_path / "datos_publicos" / "trm.csv"
+    trm.main(salida, descargar=lambda: pd.DataFrame(FILAS))
+    assert pd.read_csv(salida)["trm"].tolist() == [3900.5, 3910.0]
