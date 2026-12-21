@@ -1,7 +1,7 @@
 {
- "titulares": 265259,
- "candidatos": 1048,
- "clasificados": 305,
+ "titulares": 265775,
+ "candidatos": 1052,
+ "clasificados": 309,
  "umbral": 0.66,
  "modelo": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
  "racha_dias": 10,
@@ -19,43 +19,43 @@
    "es": "Rebajan la calificación de Colombia",
    "en": "Colombia's credit rating is cut",
    "n": 17,
-   "media_pb": 8.2,
+   "media_pb": 8.5,
    "ic95": [
-    -38.3,
-    66.1
+    -38.0,
+    66.2
    ],
-   "p_direccion": 0.6936,
+   "p_direccion": 0.6784,
    "tamano_pb": 86.8,
    "tamano_tipico_pb": 74.6,
    "veces_lo_normal": 1.16,
-   "p_tamano": 0.076,
+   "p_tamano": 0.0768,
    "debilita": 0.412,
    "antes": {
-    "n": 17,
-    "media_pb": 4.8,
+    "n": 18,
+    "media_pb": -0.2,
     "ic95": [
-     -27.3,
-     37.4
+     -29.3,
+     31.5
     ],
-    "p_direccion": 0.816,
-    "tamano_pb": 60.3,
+    "p_direccion": 0.992,
+    "tamano_pb": 61.9,
     "tamano_tipico_pb": 74.6,
-    "veces_lo_normal": 0.81,
-    "p_tamano": 0.687,
-    "debilita": 0.471
+    "veces_lo_normal": 0.83,
+    "p_tamano": 0.731,
+    "debilita": 0.444
    },
    "despues": {
     "n": 17,
-    "media_pb": -48.9,
+    "media_pb": -48.6,
     "ic95": [
-     -102.0,
-     2.1
+     -101.7,
+     2.4
     ],
-    "p_direccion": 0.102,
-    "tamano_pb": 97.3,
-    "tamano_tipico_pb": 106.0,
+    "p_direccion": 0.114,
+    "tamano_pb": 97.2,
+    "tamano_tipico_pb": 106.1,
     "veces_lo_normal": 0.92,
-    "p_tamano": 0.471,
+    "p_tamano": 0.469,
     "debilita": 0.294
    },
    "mayores": [
@@ -63,66 +63,66 @@
      "fecha": "2016-07-25",
      "titular": "fitch rebaja el panorama de la calificacion soberana de colombia a negativo",
      "url": "https://www.larepublica.co/economia/fitch-rebaja-el-panorama-de-la-calificacion-soberana-de-colombia-a-negativo-2402516",
-     "reaccion_pb": 341.2
-    },
-    {
-     "fecha": "2020-03-27",
-     "titular": "standard and poor s redujo la perspectiva de colombia de estable a negativa",
-     "url": "https://www.larepublica.co/economia/standard-and-poor-s-redujo-la-perspectiva-de-colombia-de-estable-a-negativa-2984078",
-     "reaccion_pb": -120.5
+     "reaccion_pb": 341.3
     },
     {
      "fecha": "2025-03-07",
      "titular": "fitch reviso la perspectiva de colombia de estable a negativa por la incertidumbre",
      "url": "https://www.larepublica.co/economia/fitch-reviso-la-perspectiva-de-colombia-de-estable-a-negativa-por-la-incertidumbre-4079704",
-     "reaccion_pb": 120.4
+     "reaccion_pb": 120.5
+    },
+    {
+     "fecha": "2020-03-27",
+     "titular": "standard and poor s redujo la perspectiva de colombia de estable a negativa",
+     "url": "https://www.larepublica.co/economia/standard-and-poor-s-redujo-la-perspectiva-de-colombia-de-estable-a-negativa-2984078",
+     "reaccion_pb": -119.6
     }
    ],
-   "titulares_clasificados": 22,
-   "q_direccion": 0.9212,
-   "q_tamano": 0.2403
+   "titulares_clasificados": 23,
+   "q_direccion": 0.9182,
+   "q_tamano": 0.2363
   },
   "calificacion_sube": {
    "es": "Mejoran la calificación o la perspectiva",
    "en": "Rating or outlook is raised",
    "n": 2,
-   "media_pb": -2.4,
+   "media_pb": -2.3,
    "ic95": [
     -49.9,
-    45.1
+    45.3
    ],
-   "p_direccion": 0.9574,
-   "tamano_pb": 47.5,
+   "p_direccion": 0.958,
+   "tamano_pb": 47.6,
    "tamano_tipico_pb": 74.6,
    "veces_lo_normal": 0.64,
-   "p_tamano": 0.5392,
+   "p_tamano": 0.538,
    "debilita": 0.5,
    "antes": {
     "n": 2,
-    "media_pb": -16.3,
+    "media_pb": -16.0,
     "ic95": [
-     -22.2,
-     -10.3
+     -21.8,
+     -10.2
     ],
-    "p_direccion": 0.732,
-    "tamano_pb": 16.3,
+    "p_direccion": 0.736,
+    "tamano_pb": 16.0,
     "tamano_tipico_pb": 74.6,
-    "veces_lo_normal": 0.22,
-    "p_tamano": 0.926,
+    "veces_lo_normal": 0.21,
+    "p_tamano": 0.928,
     "debilita": 0.0
    },
    "despues": {
     "n": 2,
-    "media_pb": -21.3,
+    "media_pb": -21.0,
     "ic95": [
-     -91.6,
-     49.0
+     -91.4,
+     49.4
     ],
-    "p_direccion": 0.771,
-    "tamano_pb": 70.3,
-    "tamano_tipico_pb": 106.0,
+    "p_direccion": 0.772,
+    "tamano_pb": 70.4,
+    "tamano_tipico_pb": 106.1,
     "veces_lo_normal": 0.66,
-    "p_tamano": 0.523,
+    "p_tamano": 0.522,
     "debilita": 0.5
    },
    "mayores": [
@@ -136,54 +136,54 @@
      "fecha": "2017-03-13",
      "titular": "fitch mejoro el outlook de colombia de negativo a estable",
      "url": "https://www.larepublica.co/finanzas/fitch-mejoro-el-outlook-de-colombia-de-negativo-a-estable-2482376",
-     "reaccion_pb": 45.1
+     "reaccion_pb": 45.3
     }
    ],
    "titulares_clasificados": 2,
-   "q_direccion": 0.9574,
-   "q_tamano": 0.5893
+   "q_direccion": 0.958,
+   "q_tamano": 0.5867
   },
   "minhacienda_sale": {
    "es": "Sale el ministro de Hacienda",
    "en": "Finance minister leaves",
    "n": 8,
-   "media_pb": 61.5,
+   "media_pb": 61.7,
    "ic95": [
-    -37.4,
-    164.7
+    -37.3,
+    165.0
    ],
-   "p_direccion": 0.1132,
-   "tamano_pb": 134.8,
+   "p_direccion": 0.1114,
+   "tamano_pb": 134.9,
    "tamano_tipico_pb": 74.6,
    "veces_lo_normal": 1.81,
-   "p_tamano": 0.0386,
+   "p_tamano": 0.0398,
    "debilita": 0.625,
    "antes": {
     "n": 8,
-    "media_pb": 5.1,
+    "media_pb": 5.3,
     "ic95": [
-     -76.7,
-     94.6
+     -76.6,
+     94.8
     ],
-    "p_direccion": 0.902,
-    "tamano_pb": 104.7,
+    "p_direccion": 0.873,
+    "tamano_pb": 104.8,
     "tamano_tipico_pb": 74.6,
-    "veces_lo_normal": 1.4,
-    "p_tamano": 0.213,
+    "veces_lo_normal": 1.41,
+    "p_tamano": 0.209,
     "debilita": 0.375
    },
    "despues": {
     "n": 8,
-    "media_pb": -16.0,
+    "media_pb": -15.6,
     "ic95": [
-     -143.5,
-     163.7
+     -143.0,
+     164.1
     ],
-    "p_direccion": 0.755,
-    "tamano_pb": 162.0,
-    "tamano_tipico_pb": 106.0,
+    "p_direccion": 0.788,
+    "tamano_pb": 161.8,
+    "tamano_tipico_pb": 106.1,
     "veces_lo_normal": 1.53,
-    "p_tamano": 0.121,
+    "p_tamano": 0.124,
     "debilita": 0.25
    },
    "mayores": [
@@ -191,64 +191,64 @@
      "fecha": "2023-04-27",
      "titular": "quien es ricardo bonilla el nuevo ministro de hacienda de gustavo petro",
      "url": "https://www.larepublica.co/economia/quien-es-ricardo-bonilla-el-nuevo-ministro-de-hacienda-de-gustavo-petro-3602498",
-     "reaccion_pb": 322.3
+     "reaccion_pb": 322.6
     },
     {
      "fecha": "2025-05-02",
      "titular": "palabras de german avila nuevo ministro de hacienda sobre su nombramiento en la cartera",
      "url": "https://www.larepublica.co/economia/palabras-de-german-avila-nuevo-ministro-de-hacienda-sobre-su-nombramiento-en-la-cartera-4091919",
-     "reaccion_pb": 162.7
+     "reaccion_pb": 163.0
     },
     {
      "fecha": "2022-01-21",
      "titular": "ipsa celebra designacion de marcel como futuro ministro de hacienda",
      "url": "https://www.larepublica.co/globoeconomia/ipsa-celebra-designacion-de-marcel-como-futuro-ministro-de-hacienda-3290048",
-     "reaccion_pb": -137.3
+     "reaccion_pb": -137.1
     }
    ],
    "titulares_clasificados": 12,
-   "q_direccion": 0.3849,
-   "q_tamano": 0.1641
+   "q_direccion": 0.3788,
+   "q_tamano": 0.1692
   },
   "regla_fiscal": {
    "es": "Se suspende o flexibiliza la regla fiscal",
    "en": "Fiscal rule is suspended or loosened",
    "n": 4,
-   "media_pb": 89.0,
+   "media_pb": 89.2,
    "ic95": [
-    37.8,
-    153.7
+    38.0,
+    153.8
    ],
-   "p_direccion": 0.0408,
-   "tamano_pb": 89.0,
+   "p_direccion": 0.0398,
+   "tamano_pb": 89.2,
    "tamano_tipico_pb": 74.6,
-   "veces_lo_normal": 1.19,
-   "p_tamano": 0.2226,
+   "veces_lo_normal": 1.2,
+   "p_tamano": 0.2202,
    "debilita": 1.0,
    "antes": {
     "n": 4,
-    "media_pb": 89.5,
+    "media_pb": 89.7,
     "ic95": [
-     46.5,
-     132.6
+     46.7,
+     132.8
     ],
     "p_direccion": 0.04,
-    "tamano_pb": 89.5,
+    "tamano_pb": 89.7,
     "tamano_tipico_pb": 74.6,
     "veces_lo_normal": 1.2,
-    "p_tamano": 0.202,
+    "p_tamano": 0.198,
     "debilita": 1.0
    },
    "despues": {
     "n": 4,
-    "media_pb": -57.1,
+    "media_pb": -56.6,
     "ic95": [
-     -133.8,
-     6.4
+     -134.1,
+     7.2
     ],
-    "p_direccion": 0.328,
+    "p_direccion": 0.332,
     "tamano_pb": 70.2,
-    "tamano_tipico_pb": 106.0,
+    "tamano_tipico_pb": 106.1,
     "veces_lo_normal": 0.66,
     "p_tamano": 0.737,
     "debilita": 0.25
@@ -258,66 +258,66 @@
      "fecha": "2025-06-10",
      "titular": "la regla fiscal se viene flexibilizando y suspendiendo desde su creacion en 2011",
      "url": "https://www.larepublica.co/economia/la-regla-fiscal-se-viene-flexibilizando-y-suspendiendo-desde-su-creacion-en-2011-4150859",
-     "reaccion_pb": 184.3
+     "reaccion_pb": 184.4
     },
     {
      "fecha": "2021-03-12",
      "titular": "la regla fiscal no se volveria a suspender en 2022 sino que se harian modificaciones",
      "url": "https://www.larepublica.co/economia/la-regla-fiscal-no-se-volveria-a-suspender-en-2022-sino-que-se-harian-modificaciones-3137852",
-     "reaccion_pb": 80.1
+     "reaccion_pb": 80.5
     },
     {
      "fecha": "2024-05-03",
      "titular": "flexibilizacion de la regla fiscal entre las propuestas del gobierno para la reactivacion economica",
      "url": "https://www.larepublica.co/economia/flexibilizacion-de-la-regla-fiscal-entre-las-propuestas-del-gobierno-para-la-reactivacion-economica-3853130",
-     "reaccion_pb": 61.6
+     "reaccion_pb": 61.9
     }
    ],
    "titulares_clasificados": 9,
-   "q_direccion": 0.2312,
-   "q_tamano": 0.3784
+   "q_direccion": 0.2255,
+   "q_tamano": 0.3743
   },
   "tributaria_radicada": {
    "es": "Radican una reforma tributaria",
    "en": "Tax reform bill is filed",
    "n": 21,
-   "media_pb": 35.8,
+   "media_pb": 36.1,
    "ic95": [
-    -6.4,
-    78.3
+    -6.2,
+    78.6
    ],
-   "p_direccion": 0.0848,
+   "p_direccion": 0.0874,
    "tamano_pb": 84.3,
    "tamano_tipico_pb": 74.6,
    "veces_lo_normal": 1.13,
-   "p_tamano": 0.2096,
+   "p_tamano": 0.205,
    "debilita": 0.524,
    "antes": {
     "n": 21,
-    "media_pb": -1.8,
+    "media_pb": -1.6,
     "ic95": [
-     -52.9,
-     45.2
+     -52.8,
+     45.4
     ],
-    "p_direccion": 0.946,
+    "p_direccion": 0.935,
     "tamano_pb": 86.7,
     "tamano_tipico_pb": 74.6,
     "veces_lo_normal": 1.16,
-    "p_tamano": 0.171,
+    "p_tamano": 0.159,
     "debilita": 0.476
    },
    "despues": {
     "n": 21,
-    "media_pb": 31.4,
+    "media_pb": 31.8,
     "ic95": [
-     -41.6,
-     111.5
+     -41.3,
+     111.8
     ],
-    "p_direccion": 0.307,
+    "p_direccion": 0.302,
     "tamano_pb": 142.6,
-    "tamano_tipico_pb": 106.0,
-    "veces_lo_normal": 1.35,
-    "p_tamano": 0.035,
+    "tamano_tipico_pb": 106.1,
+    "veces_lo_normal": 1.34,
+    "p_tamano": 0.033,
     "debilita": 0.476
    },
    "mayores": [
@@ -325,49 +325,49 @@
      "fecha": "2021-04-26",
      "titular": "semana decisiva para la discusion del articulado de la tributaria que presento el gobierno",
      "url": "https://www.larepublica.co/economia/semana-decisiva-para-la-discusion-del-articulado-de-la-tributaria-que-presento-el-gobierno-3159243",
-     "reaccion_pb": 225.7
+     "reaccion_pb": 225.8
     },
     {
      "fecha": "2022-10-14",
      "titular": "ministro de hacienda jose antonio ocampo presento la reforma tributaria al fmi",
      "url": "https://www.larepublica.co/especiales/reforma-tributaria-2022/ministro-de-hacienda-jose-antonio-ocampo-presento-la-reforma-tributaria-al-fmi-3468891",
-     "reaccion_pb": 224.4
+     "reaccion_pb": 224.9
     },
     {
      "fecha": "2018-12-19",
      "titular": "camara de representantes aprobo aproximadamente 70 de la reforma tributaria",
      "url": "https://www.larepublica.co/especiales/contexto-de-la-ley-de-financiamiento/camara-de-representantes-aprobo-aproximadamente-70-de-la-reforma-tributaria-2807641",
-     "reaccion_pb": 184.2
+     "reaccion_pb": 184.4
     }
    ],
    "titulares_clasificados": 35,
-   "q_direccion": 0.3604,
-   "q_tamano": 0.3784
+   "q_direccion": 0.3715,
+   "q_tamano": 0.3743
   },
   "tributaria_cae": {
    "es": "Se hunde o retiran una reforma tributaria",
    "en": "Tax reform fails or is withdrawn",
    "n": 7,
-   "media_pb": 5.8,
+   "media_pb": 5.9,
    "ic95": [
-    -53.4,
-    83.8
+    -53.3,
+    84.0
    ],
-   "p_direccion": 0.867,
-   "tamano_pb": 68.9,
+   "p_direccion": 0.8642,
+   "tamano_pb": 68.8,
    "tamano_tipico_pb": 74.6,
    "veces_lo_normal": 0.92,
-   "p_tamano": 0.5434,
+   "p_tamano": 0.5436,
    "debilita": 0.429,
    "antes": {
     "n": 7,
-    "media_pb": 53.8,
+    "media_pb": 54.1,
     "ic95": [
-     -40.2,
-     152.7
+     -39.9,
+     153.0
     ],
-    "p_direccion": 0.128,
-    "tamano_pb": 121.4,
+    "p_direccion": 0.126,
+    "tamano_pb": 121.5,
     "tamano_tipico_pb": 74.6,
     "veces_lo_normal": 1.63,
     "p_tamano": 0.019,
@@ -375,14 +375,14 @@
    },
    "despues": {
     "n": 7,
-    "media_pb": -59.6,
+    "media_pb": -59.2,
     "ic95": [
-     -118.6,
-     8.6
+     -118.2,
+     9.1
     ],
-    "p_direccion": 0.206,
-    "tamano_pb": 89.4,
-    "tamano_tipico_pb": 106.0,
+    "p_direccion": 0.21,
+    "tamano_pb": 89.3,
+    "tamano_tipico_pb": 106.1,
     "veces_lo_normal": 0.84,
     "p_tamano": 0.657,
     "debilita": 0.286
@@ -392,66 +392,66 @@
      "fecha": "2021-05-03",
      "titular": "el presidente ivan duque anuncio el retiro de la reforma tributaria en el congreso",
      "url": "https://www.larepublica.co/economia/el-presidente-ivan-duque-anuncio-el-retiro-de-la-reforma-tributaria-en-el-congreso-3163195",
-     "reaccion_pb": 209.1
+     "reaccion_pb": 209.2
     },
     {
      "fecha": "2025-12-22",
      "titular": "en diciembre el congreso le tumbo la segunda reforma tributaria al presidente petro",
      "url": "https://www.larepublica.co/especiales/resumen-del-ano-2025/en-diciembre-el-congreso-le-tumbo-la-segunda-reforma-tributaria-al-presidente-petro-4294538",
-     "reaccion_pb": -100.6
+     "reaccion_pb": -100.5
     },
     {
      "fecha": "2024-12-09",
      "titular": "de 33 senadores 18 van a votar por hundir la reforma tributaria",
      "url": "https://www.larepublica.co/economia/de-33-senadores-18-van-a-votar-por-hundir-la-reforma-tributaria-4016134",
-     "reaccion_pb": -58.9
+     "reaccion_pb": -58.8
     }
    ],
    "titulares_clasificados": 13,
-   "q_direccion": 0.9212,
-   "q_tamano": 0.5893
+   "q_direccion": 0.9182,
+   "q_tamano": 0.5867
   },
   "banrep_sube": {
    "es": "El Banco de la República sube tasas",
    "en": "Central bank raises rates",
    "n": 25,
-   "media_pb": 4.6,
+   "media_pb": 4.9,
    "ic95": [
-    -47.2,
-    57.9
+    -46.8,
+    58.2
    ],
-   "p_direccion": 0.845,
+   "p_direccion": 0.8338,
    "tamano_pb": 98.5,
    "tamano_tipico_pb": 74.6,
    "veces_lo_normal": 1.32,
-   "p_tamano": 0.253,
+   "p_tamano": 0.2574,
    "debilita": 0.48,
    "antes": {
     "n": 25,
-    "media_pb": 9.9,
+    "media_pb": 10.1,
     "ic95": [
-     -30.6,
-     51.1
+     -30.4,
+     51.4
     ],
-    "p_direccion": 0.687,
-    "tamano_pb": 75.8,
+    "p_direccion": 0.68,
+    "tamano_pb": 75.9,
     "tamano_tipico_pb": 74.6,
     "veces_lo_normal": 1.02,
-    "p_tamano": 0.79,
+    "p_tamano": 0.803,
     "debilita": 0.52
    },
    "despues": {
     "n": 25,
-    "media_pb": 33.8,
+    "media_pb": 33.9,
     "ic95": [
-     -40.7,
-     105.8
+     -40.5,
+     106.0
     ],
-    "p_direccion": 0.334,
+    "p_direccion": 0.31,
     "tamano_pb": 150.1,
-    "tamano_tipico_pb": 106.0,
-    "veces_lo_normal": 1.42,
-    "p_tamano": 0.163,
+    "tamano_tipico_pb": 106.1,
+    "veces_lo_normal": 1.41,
+    "p_tamano": 0.154,
     "debilita": 0.64
    },
    "mayores": [
@@ -459,66 +459,66 @@
      "fecha": "2020-03-17",
      "titular": "el banco de la republica aumento los cupos de liquidez de deuda privada",
      "url": "https://www.larepublica.co/economia/el-banco-de-la-republica-aumento-los-cupos-de-liquidez-de-deuda-privada-2978808",
-     "reaccion_pb": -337.6
+     "reaccion_pb": -336.3
     },
     {
      "fecha": "2022-11-16",
      "titular": "junta del banco de la republica incremento en otros 100 puntos la tasa y llego a 11",
      "url": "https://www.larepublica.co/economia/junta-del-banco-de-la-republica-incremento-en-otros-100-puntos-la-tasa-y-llego-a-11-3478886",
-     "reaccion_pb": 334.1
+     "reaccion_pb": 334.6
     },
     {
      "fecha": "2023-01-30",
      "titular": "junta directiva del emisor subio tasa de interes a 12 75 en primera reunion del ano",
      "url": "https://www.larepublica.co/economia/junta-directiva-del-emisor-subio-tasa-de-interes-a-12-75-en-primera-reunion-del-ano-3531787",
-     "reaccion_pb": 193.1
+     "reaccion_pb": 193.3
     }
    ],
    "titulares_clasificados": 31,
-   "q_direccion": 0.9212,
-   "q_tamano": 0.391
+   "q_direccion": 0.9182,
+   "q_tamano": 0.3978
   },
   "banrep_baja": {
    "es": "El Banco de la República baja tasas",
    "en": "Central bank cuts rates",
    "n": 20,
-   "media_pb": -12.5,
+   "media_pb": -12.3,
    "ic95": [
-    -55.3,
+    -55.1,
     26.3
    ],
-   "p_direccion": 0.5062,
-   "tamano_pb": 75.5,
+   "p_direccion": 0.5134,
+   "tamano_pb": 75.3,
    "tamano_tipico_pb": 74.6,
    "veces_lo_normal": 1.01,
-   "p_tamano": 0.1826,
+   "p_tamano": 0.1858,
    "debilita": 0.5,
    "antes": {
     "n": 20,
-    "media_pb": 16.2,
+    "media_pb": 16.5,
     "ic95": [
-     -14.0,
-     46.0
+     -13.8,
+     46.2
     ],
-    "p_direccion": 0.399,
-    "tamano_pb": 59.6,
+    "p_direccion": 0.395,
+    "tamano_pb": 59.7,
     "tamano_tipico_pb": 74.6,
     "veces_lo_normal": 0.8,
-    "p_tamano": 0.652,
+    "p_tamano": 0.651,
     "debilita": 0.6
    },
    "despues": {
     "n": 20,
-    "media_pb": -1.8,
+    "media_pb": -1.6,
     "ic95": [
-     -52.1,
-     49.7
+     -52.3,
+     50.1
     ],
-    "p_direccion": 0.947,
-    "tamano_pb": 96.6,
-    "tamano_tipico_pb": 106.0,
+    "p_direccion": 0.953,
+    "tamano_pb": 97.0,
+    "tamano_tipico_pb": 106.1,
     "veces_lo_normal": 0.91,
-    "p_tamano": 0.336,
+    "p_tamano": 0.323,
     "debilita": 0.5
    },
    "mayores": [
@@ -526,13 +526,13 @@
      "fecha": "2020-09-01",
      "titular": "emisor recorta la tasa de interes 25 puntos basicos y alcanza un minimo historico de 2",
      "url": "https://www.larepublica.co/economia/emisor-recorta-la-tasa-de-interes-25-puntos-basicos-y-alcanza-un-minimo-historico-de-2-3053231",
-     "reaccion_pb": -250.5
+     "reaccion_pb": -250.1
     },
     {
      "fecha": "2020-03-30",
      "titular": "el banco de la republica redujo la tasa de interes de referencia y quedo en 3 75",
      "url": "https://www.larepublica.co/economia/el-banco-de-la-republica-redujo-la-tasa-de-interes-de-referencia-y-quedo-en-3-75-2984445",
-     "reaccion_pb": -169.4
+     "reaccion_pb": -167.5
     },
     {
      "fecha": "2017-10-30",
@@ -542,50 +542,50 @@
     }
    ],
    "titulares_clasificados": 26,
-   "q_direccion": 0.9212,
-   "q_tamano": 0.3784
+   "q_direccion": 0.9182,
+   "q_tamano": 0.3743
   },
   "fed_sube": {
    "es": "La Fed sube tasas",
    "en": "Fed raises rates",
    "n": 10,
-   "media_pb": 13.5,
+   "media_pb": 13.8,
    "ic95": [
-    -41.4,
-    70.6
+    -41.2,
+    70.8
    ],
-   "p_direccion": 0.6518,
-   "tamano_pb": 66.7,
+   "p_direccion": 0.6528,
+   "tamano_pb": 66.6,
    "tamano_tipico_pb": 74.6,
-   "veces_lo_normal": 0.9,
-   "p_tamano": 0.5546,
+   "veces_lo_normal": 0.89,
+   "p_tamano": 0.5522,
    "debilita": 0.4,
    "antes": {
     "n": 10,
-    "media_pb": -10.9,
+    "media_pb": -10.8,
     "ic95": [
-     -47.4,
-     27.5
+     -47.3,
+     27.6
     ],
-    "p_direccion": 0.716,
+    "p_direccion": 0.732,
     "tamano_pb": 50.8,
     "tamano_tipico_pb": 74.6,
     "veces_lo_normal": 0.68,
-    "p_tamano": 0.852,
+    "p_tamano": 0.87,
     "debilita": 0.4
    },
    "despues": {
     "n": 10,
-    "media_pb": 18.0,
+    "media_pb": 18.5,
     "ic95": [
-     -67.9,
-     102.6
+     -67.1,
+     103.2
     ],
-    "p_direccion": 0.659,
-    "tamano_pb": 125.8,
-    "tamano_tipico_pb": 106.0,
-    "veces_lo_normal": 1.19,
-    "p_tamano": 0.14,
+    "p_direccion": 0.652,
+    "tamano_pb": 125.6,
+    "tamano_tipico_pb": 106.1,
+    "veces_lo_normal": 1.18,
+    "p_tamano": 0.152,
     "debilita": 0.5
    },
    "mayores": [
@@ -593,66 +593,66 @@
      "fecha": "2018-12-20",
      "titular": "reserva federal de ee uu sube tasas de interes en 25 puntos basicos hasta 2 50",
      "url": "https://www.larepublica.co/finanzas/reserva-federal-de-ee-uu-sube-tasas-de-interes-en-25-puntos-basicos-hasta-2-50-2807789",
-     "reaccion_pb": 154.2
+     "reaccion_pb": 154.5
     },
     {
      "fecha": "2022-07-28",
      "titular": "fed sube 75 basicos la tasa de interes hasta 2 5 el ajuste mas agresivo desde 1980",
      "url": "https://www.larepublica.co/globoeconomia/fed-sube-75-basicos-la-tasa-de-interes-hasta-2-5-el-ajuste-mas-agresivo-desde-1980-3411786",
-     "reaccion_pb": -150.1
+     "reaccion_pb": -150.0
     },
     {
      "fecha": "2026-09-17",
      "titular": "la fed sube tasas por primera vez desde el ano 2023 y anticipa otro aumento",
      "url": "https://www.larepublica.co/globoeconomia/la-fed-sube-tasas-por-primera-vez-desde-el-ano-2023-y-anticipa-otro-aumento-4483154",
-     "reaccion_pb": 138.3
+     "reaccion_pb": 138.9
     }
    ],
    "titulares_clasificados": 12,
-   "q_direccion": 0.9212,
-   "q_tamano": 0.5893
+   "q_direccion": 0.9182,
+   "q_tamano": 0.5867
   },
   "fed_baja": {
    "es": "La Fed baja tasas",
    "en": "Fed cuts rates",
    "n": 6,
-   "media_pb": -74.2,
+   "media_pb": -73.9,
    "ic95": [
-    -108.1,
-    -46.7
+    -107.8,
+    -46.4
    ],
-   "p_direccion": 0.0328,
-   "tamano_pb": 74.2,
+   "p_direccion": 0.0334,
+   "tamano_pb": 73.9,
    "tamano_tipico_pb": 74.6,
    "veces_lo_normal": 0.99,
-   "p_tamano": 0.3494,
+   "p_tamano": 0.3552,
    "debilita": 0.0,
    "antes": {
     "n": 6,
-    "media_pb": -25.0,
+    "media_pb": -24.8,
     "ic95": [
-     -80.6,
-     40.8
+     -80.4,
+     40.9
     ],
-    "p_direccion": 0.443,
-    "tamano_pb": 71.5,
+    "p_direccion": 0.445,
+    "tamano_pb": 71.4,
     "tamano_tipico_pb": 74.6,
     "veces_lo_normal": 0.96,
-    "p_tamano": 0.389,
+    "p_tamano": 0.391,
     "debilita": 0.333
    },
    "despues": {
     "n": 6,
-    "media_pb": 14.3,
+    "media_pb": 14.7,
     "ic95": [
-     -83.0,
-     100.7
+     -82.5,
+     101.2
     ],
-    "p_direccion": 0.769,
-    "tamano_pb": 89.1,
-    "tamano_tipico_pb": 106.0,
+    "p_direccion": 0.767,
+    "tamano_pb": 89.4,
+    "tamano_tipico_pb": 106.1,
     "veces_lo_normal": 0.84,
-    "p_tamano": 0.464,
+    "p_tamano": 0.458,
     "debilita": 0.667
    },
    "mayores": [
@@ -660,66 +660,66 @@
      "fecha": "2025-10-30",
      "titular": "la fed recorto la tasa de interes en 25 puntos basicos a rango de entre 3 75 4",
      "url": "https://www.larepublica.co/globoeconomia/la-fed-recorto-la-tasa-de-interes-en-25-puntos-basicos-a-rango-de-entre-3-75-4-4259027",
-     "reaccion_pb": -145.1
+     "reaccion_pb": -144.8
     },
     {
      "fecha": "2025-12-11",
      "titular": "la fed de ee uu recorto la tasa de interes en 25 puntos basicos hasta 3 50 3 75",
      "url": "https://www.larepublica.co/globoeconomia/la-fed-de-ee-uu-recorto-la-tasa-de-interes-en-25-puntos-basicos-hasta-3-50-3-75-4287871",
-     "reaccion_pb": -107.7
+     "reaccion_pb": -107.5
     },
     {
      "fecha": "2024-12-16",
      "titular": "la reserva federal inicio el ciclo de recortes al fijar la tasa de interes en 5 0 5 25",
      "url": "https://www.larepublica.co/globoeconomia/la-reserva-federal-inicio-el-ciclo-de-recortes-al-fijar-la-tasa-de-interes-en-5-0-5-25-3955907",
-     "reaccion_pb": -53.8
+     "reaccion_pb": -53.7
     }
    ],
    "titulares_clasificados": 8,
-   "q_direccion": 0.2312,
-   "q_tamano": 0.4857
+   "q_direccion": 0.2255,
+   "q_tamano": 0.4886
   },
   "exploracion_petrolera": {
    "es": "Se frena la exploración petrolera o el fracking",
    "en": "Oil exploration or fracking is halted",
    "n": 10,
-   "media_pb": -12.4,
+   "media_pb": -12.2,
    "ic95": [
-    -80.6,
-    59.3
+    -80.4,
+    59.4
    ],
-   "p_direccion": 0.6934,
-   "tamano_pb": 82.1,
+   "p_direccion": 0.7194,
+   "tamano_pb": 82.0,
    "tamano_tipico_pb": 74.6,
    "veces_lo_normal": 1.1,
-   "p_tamano": 0.3714,
+   "p_tamano": 0.3736,
    "debilita": 0.4,
    "antes": {
     "n": 10,
-    "media_pb": 26.4,
+    "media_pb": 26.5,
     "ic95": [
-     -41.3,
-     84.0
+     -41.1,
+     84.1
     ],
-    "p_direccion": 0.401,
+    "p_direccion": 0.395,
     "tamano_pb": 78.2,
     "tamano_tipico_pb": 74.6,
     "veces_lo_normal": 1.05,
-    "p_tamano": 0.433,
+    "p_tamano": 0.447,
     "debilita": 0.6
    },
    "despues": {
     "n": 10,
-    "media_pb": 95.5,
+    "media_pb": 95.9,
     "ic95": [
-     0.9,
-     213.3
+     1.4,
+     213.6
     ],
-    "p_direccion": 0.031,
-    "tamano_pb": 124.9,
-    "tamano_tipico_pb": 106.0,
+    "p_direccion": 0.043,
+    "tamano_pb": 125.1,
+    "tamano_tipico_pb": 106.1,
     "veces_lo_normal": 1.18,
-    "p_tamano": 0.261,
+    "p_tamano": 0.253,
     "debilita": 0.6
    },
    "mayores": [
@@ -727,48 +727,48 @@
      "fecha": "2022-08-11",
      "titular": "minambiente radico esta manana el proyecto de ley que buscara prohibir el fracking",
      "url": "https://www.larepublica.co/economia/minambiente-radico-esta-manana-el-proyecto-de-ley-que-buscara-prohibir-el-fracking-3422000",
-     "reaccion_pb": -228.0
+     "reaccion_pb": -227.6
     },
     {
      "fecha": "2022-10-14",
      "titular": "minminas insiste en que no se firmaran mas contratos de exploracion este gobierno",
      "url": "https://www.larepublica.co/economia/minminas-insiste-en-que-no-se-firmaran-mas-contratos-de-exploracion-este-gobierno-3469635",
-     "reaccion_pb": 224.4
+     "reaccion_pb": 224.9
     },
     {
      "fecha": "2025-02-19",
      "titular": "gobierno radico mensaje de urgencia para debatir el proyecto para prohibir el fracking",
      "url": "https://www.larepublica.co/economia/gobierno-radico-mensaje-de-urgencia-para-debatir-el-proyecto-para-prohibir-el-fracking-4065899",
-     "reaccion_pb": -91.0
+     "reaccion_pb": -90.9
     }
    ],
    "titulares_clasificados": 12,
-   "q_direccion": 0.9212,
-   "q_tamano": 0.4857
+   "q_direccion": 0.9182,
+   "q_tamano": 0.4886
   },
   "ecopetrol_cupula": {
    "es": "Cambio en la cúpula de Ecopetrol",
    "en": "Ecopetrol leadership change",
    "n": 3,
-   "media_pb": 14.8,
+   "media_pb": 15.0,
    "ic95": [
-    -76.0,
-    193.1
+    -75.8,
+    193.3
    ],
-   "p_direccion": 0.8252,
+   "p_direccion": 0.8234,
    "tamano_pb": 113.9,
    "tamano_tipico_pb": 74.6,
    "veces_lo_normal": 1.53,
-   "p_tamano": 0.208,
+   "p_tamano": 0.2084,
    "debilita": 0.333,
    "antes": {
     "n": 3,
-    "media_pb": 0.7,
+    "media_pb": 0.8,
     "ic95": [
-     -104.6,
-     73.8
+     -104.4,
+     74.0
     ],
-    "p_direccion": 0.992,
+    "p_direccion": 0.99,
     "tamano_pb": 70.4,
     "tamano_tipico_pb": 74.6,
     "veces_lo_normal": 0.94,
@@ -777,16 +777,16 @@
    },
    "despues": {
     "n": 3,
-    "media_pb": 52.7,
+    "media_pb": 53.3,
     "ic95": [
-     -48.6,
-     121.2
+     -48.3,
+     121.9
     ],
-    "p_direccion": 0.554,
-    "tamano_pb": 85.1,
-    "tamano_tipico_pb": 106.0,
-    "veces_lo_normal": 0.8,
-    "p_tamano": 0.684,
+    "p_direccion": 0.55,
+    "tamano_pb": 85.5,
+    "tamano_tipico_pb": 106.1,
+    "veces_lo_normal": 0.81,
+    "p_tamano": 0.682,
     "debilita": 0.667
    },
    "mayores": [
@@ -794,133 +794,133 @@
      "fecha": "2023-01-30",
      "titular": "cero emisiones de carbono en 2050 sera el reto del nuevo presidente de ecopetrol",
      "url": "https://www.larepublica.co/economia/cero-emisiones-de-carbono-en-2050-sera-el-reto-del-nuevo-presidente-de-ecopetrol-3532152",
-     "reaccion_pb": 193.1
+     "reaccion_pb": 193.3
     },
     {
      "fecha": "2023-04-12",
      "titular": "esta semana fue la recta final para la seleccion del nuevo presidente de ecopetrol",
      "url": "https://www.larepublica.co/economia/esta-semana-fue-la-recta-final-para-la-seleccion-del-nuevo-presidente-de-ecopetrol-3590309",
-     "reaccion_pb": -76.0
+     "reaccion_pb": -75.8
     },
     {
      "fecha": "2024-10-03",
      "titular": "ecopetrol tendra soluciones para crisis de gas al final de ano",
      "url": "https://www.larepublica.co/economia/ecopetrol-tendra-soluciones-para-crisis-de-gas-al-final-de-ano-3967522",
-     "reaccion_pb": -72.7
+     "reaccion_pb": -72.6
     }
    ],
    "titulares_clasificados": 5,
-   "q_direccion": 0.9212,
-   "q_tamano": 0.3784
+   "q_direccion": 0.9182,
+   "q_tamano": 0.3743
   },
   "riesgo_institucional": {
    "es": "Constituyente, expropiación o emergencia económica",
    "en": "Constituent assembly, expropriation or economic emergency",
    "n": 26,
-   "media_pb": -4.8,
+   "media_pb": -6.8,
    "ic95": [
-    -39.9,
-    30.3
+    -41.7,
+    28.2
    ],
-   "p_direccion": 0.8118,
-   "tamano_pb": 72.8,
+   "p_direccion": 0.735,
+   "tamano_pb": 74.8,
    "tamano_tipico_pb": 74.6,
-   "veces_lo_normal": 0.98,
-   "p_tamano": 0.676,
+   "veces_lo_normal": 1.0,
+   "p_tamano": 0.6042,
    "debilita": 0.346,
    "antes": {
     "n": 26,
-    "media_pb": -42.0,
+    "media_pb": -42.8,
     "ic95": [
-     -75.4,
-     -9.1
+     -76.3,
+     -9.7
     ],
-    "p_direccion": 0.03,
-    "tamano_pb": 84.7,
+    "p_direccion": 0.036,
+    "tamano_pb": 85.7,
     "tamano_tipico_pb": 74.6,
-    "veces_lo_normal": 1.14,
-    "p_tamano": 0.304,
+    "veces_lo_normal": 1.15,
+    "p_tamano": 0.265,
     "debilita": 0.385
    },
    "despues": {
-    "n": 25,
-    "media_pb": 7.9,
+    "n": 26,
+    "media_pb": 3.9,
     "ic95": [
-     -41.7,
-     60.2
+     -44.1,
+     52.3
     ],
-    "p_direccion": 0.78,
-    "tamano_pb": 109.7,
-    "tamano_tipico_pb": 106.0,
-    "veces_lo_normal": 1.04,
-    "p_tamano": 0.539,
-    "debilita": 0.48
+    "p_direccion": 0.904,
+    "tamano_pb": 109.3,
+    "tamano_tipico_pb": 106.1,
+    "veces_lo_normal": 1.03,
+    "p_tamano": 0.582,
+    "debilita": 0.462
    },
    "mayores": [
     {
      "fecha": "2026-09-23",
      "titular": "gobierno va por su segunda declaratoria de emergencia economica a causa de el nino",
      "url": "https://www.larepublica.co/economia/gobierno-va-por-su-segunda-declaratoria-de-emergencia-economica-a-causa-de-el-nino-4488236",
-     "reaccion_pb": 240.3
+     "reaccion_pb": 240.2
     },
     {
      "fecha": "2025-12-05",
      "titular": "en ultimos 30 anos se ha declarado nueve veces el estado de emergencia economica",
      "url": "https://www.larepublica.co/economia/en-ultimos-30-anos-se-ha-declarado-nueve-veces-el-estado-de-emergencia-economica-4285093",
-     "reaccion_pb": 223.2
+     "reaccion_pb": 223.4
     },
     {
      "fecha": "2025-12-23",
      "titular": "gobierno publico el decreto de emergencia economica para financiar presupuesto de 2026",
      "url": "https://www.larepublica.co/economia/gobierno-publico-el-decreto-de-emergencia-economica-para-financiar-presupuesto-de-2026-4296215",
-     "reaccion_pb": -161.1
+     "reaccion_pb": -161.0
     }
    ],
    "titulares_clasificados": 61,
-   "q_direccion": 0.9212,
-   "q_tamano": 0.676
+   "q_direccion": 0.9182,
+   "q_tamano": 0.6042
   },
   "crisis_gabinete": {
    "es": "Crisis de gabinete",
    "en": "Cabinet crisis",
    "n": 11,
-   "media_pb": 85.2,
+   "media_pb": 85.4,
    "ic95": [
-    12.4,
-    169.7
+    12.6,
+    169.9
    ],
    "p_direccion": 0.0076,
-   "tamano_pb": 119.4,
+   "tamano_pb": 119.6,
    "tamano_tipico_pb": 74.6,
    "veces_lo_normal": 1.6,
-   "p_tamano": 0.0346,
+   "p_tamano": 0.0342,
    "debilita": 0.636,
    "antes": {
     "n": 11,
-    "media_pb": -54.3,
+    "media_pb": -54.2,
     "ic95": [
-     -99.8,
-     -7.3
+     -99.6,
+     -7.2
     ],
-    "p_direccion": 0.092,
+    "p_direccion": 0.093,
     "tamano_pb": 74.9,
     "tamano_tipico_pb": 74.6,
     "veces_lo_normal": 1.0,
-    "p_tamano": 0.537,
+    "p_tamano": 0.538,
     "debilita": 0.364
    },
    "despues": {
     "n": 11,
-    "media_pb": 4.2,
+    "media_pb": 4.6,
     "ic95": [
-     -117.0,
-     149.2
+     -116.7,
+     149.6
     ],
-    "p_direccion": 0.915,
-    "tamano_pb": 172.5,
-    "tamano_tipico_pb": 106.0,
+    "p_direccion": 0.902,
+    "tamano_pb": 172.7,
+    "tamano_tipico_pb": 106.1,
     "veces_lo_normal": 1.63,
-    "p_tamano": 0.017,
+    "p_tamano": 0.016,
     "debilita": 0.364
    },
    "mayores": [
@@ -928,66 +928,66 @@
      "fecha": "2023-04-26",
      "titular": "presidente gustavo petro pidio la renuncia protocolaria a todo su gabinete ministerial",
      "url": "https://www.larepublica.co/economia/presidente-gustavo-petro-pidio-la-renuncia-protocolaria-a-todo-su-gabinete-ministerial-3601216",
-     "reaccion_pb": 390.7
+     "reaccion_pb": 391.0
     },
     {
      "fecha": "2016-09-30",
      "titular": "una semana de crisis ministerial",
      "url": "https://www.larepublica.co/caja-fuerte/una-semana-de-crisis-ministerial-2426156",
-     "reaccion_pb": 187.6
+     "reaccion_pb": 187.9
     },
     {
      "fecha": "2023-02-28",
      "titular": "gaviria urrutia y ariza caras de la crisis ministerial a siete meses de mandato de petro",
      "url": "https://www.larepublica.co/economia/gaviria-urrutia-y-ariza-caras-de-la-crisis-ministerial-a-siete-meses-de-mandato-de-petro-3556191",
-     "reaccion_pb": 171.4
+     "reaccion_pb": 171.5
     }
    ],
    "titulares_clasificados": 14,
    "q_direccion": 0.1292,
-   "q_tamano": 0.1641
+   "q_tamano": 0.1692
   },
   "paro_nacional": {
    "es": "Paro nacional o protestas masivas",
    "en": "National strike or mass protests",
    "n": 8,
-   "media_pb": 22.5,
+   "media_pb": 22.7,
    "ic95": [
-    -55.5,
-    112.2
+    -55.3,
+    112.3
    ],
-   "p_direccion": 0.5152,
+   "p_direccion": 0.5128,
    "tamano_pb": 104.2,
    "tamano_tipico_pb": 74.6,
    "veces_lo_normal": 1.4,
-   "p_tamano": 0.0848,
+   "p_tamano": 0.0834,
    "debilita": 0.5,
    "antes": {
     "n": 8,
-    "media_pb": -90.2,
+    "media_pb": -90.1,
     "ic95": [
-     -143.1,
-     -36.2
+     -142.8,
+     -36.0
     ],
-    "p_direccion": 0.009,
-    "tamano_pb": 97.0,
+    "p_direccion": 0.007,
+    "tamano_pb": 96.9,
     "tamano_tipico_pb": 74.6,
     "veces_lo_normal": 1.3,
-    "p_tamano": 0.161,
+    "p_tamano": 0.174,
     "debilita": 0.25
    },
    "despues": {
     "n": 8,
-    "media_pb": 95.8,
+    "media_pb": 96.1,
     "ic95": [
-     18.2,
-     180.5
+     18.9,
+     180.9
     ],
-    "p_direccion": 0.046,
-    "tamano_pb": 109.5,
-    "tamano_tipico_pb": 106.0,
+    "p_direccion": 0.042,
+    "tamano_pb": 109.4,
+    "tamano_tipico_pb": 106.1,
     "veces_lo_normal": 1.03,
-    "p_tamano": 0.418,
+    "p_tamano": 0.422,
     "debilita": 0.625
    },
    "mayores": [
@@ -995,66 +995,66 @@
      "fecha": "2026-11-19",
      "titular": "asi marchan las principales ciudades de colombia durante la jornada de paro nacional de este jueves",
      "url": "https://www.larepublica.co/economia/asi-marchan-las-principales-ciudades-de-colombia-durante-la-jornada-de-paro-nacional-de-este-jueves-4528168",
-     "reaccion_pb": 249.0
+     "reaccion_pb": 248.8
     },
     {
      "fecha": "2016-06-07",
      "titular": "el lunes habria paro camionero en las principales vias del pais",
      "url": "https://www.larepublica.co/economia/el-lunes-habria-paro-camionero-en-las-principales-vias-del-pais-2386366",
-     "reaccion_pb": -144.9
+     "reaccion_pb": -145.0
     },
     {
      "fecha": "2021-05-19",
      "titular": "las medidas que ha tomado el gobierno por el paro nacional",
      "url": "https://www.larepublica.co/especiales/los-costos-del-paro/las-medidas-que-ha-tomado-el-gobierno-por-el-paro-nacional-3171688",
-     "reaccion_pb": 132.3
+     "reaccion_pb": 132.7
     }
    ],
    "titulares_clasificados": 13,
-   "q_direccion": 0.9212,
-   "q_tamano": 0.2403
+   "q_direccion": 0.9182,
+   "q_tamano": 0.2363
   },
   "eleccion_presidencial": {
    "es": "Resultado de elección presidencial",
    "en": "Presidential election result",
    "n": 3,
-   "media_pb": -76.2,
+   "media_pb": -76.0,
    "ic95": [
-    -384.5,
-    364.5
+    -384.3,
+    364.9
    ],
-   "p_direccion": 0.3062,
-   "tamano_pb": 319.3,
+   "p_direccion": 0.301,
+   "tamano_pb": 319.2,
    "tamano_tipico_pb": 74.6,
    "veces_lo_normal": 4.28,
-   "p_tamano": 0.0006,
+   "p_tamano": 0.0004,
    "debilita": 0.333,
    "antes": {
     "n": 3,
-    "media_pb": -13.1,
+    "media_pb": -12.8,
     "ic95": [
-     -37.4,
-     31.2
+     -37.1,
+     31.3
     ],
-    "p_direccion": 0.855,
-    "tamano_pb": 33.9,
+    "p_direccion": 0.872,
+    "tamano_pb": 33.7,
     "tamano_tipico_pb": 74.6,
     "veces_lo_normal": 0.45,
-    "p_tamano": 0.939,
+    "p_tamano": 0.947,
     "debilita": 0.333
    },
    "despues": {
     "n": 3,
-    "media_pb": 88.2,
+    "media_pb": 88.6,
     "ic95": [
      17.4,
-     211.9
+     211.8
     ],
-    "p_direccion": 0.368,
-    "tamano_pb": 88.2,
-    "tamano_tipico_pb": 106.0,
-    "veces_lo_normal": 0.83,
-    "p_tamano": 0.757,
+    "p_direccion": 0.401,
+    "tamano_pb": 88.6,
+    "tamano_tipico_pb": 106.1,
+    "veces_lo_normal": 0.84,
+    "p_tamano": 0.752,
     "debilita": 1.0
    },
    "mayores": [
@@ -1062,91 +1062,91 @@
      "fecha": "2022-05-31",
      "titular": "asi van los resultados del preconteo informativo de las elecciones presidenciales",
      "url": "https://www.larepublica.co/especiales/es-la-economia-estupido/asi-van-los-resultados-del-preconteo-informativo-de-las-elecciones-presidenciales-3373216",
-     "reaccion_pb": -384.5
+     "reaccion_pb": -384.3
     },
     {
      "fecha": "2022-06-21",
      "titular": "elecciones presidenciales en las que perdio el candidato que gano la primera vuelta",
      "url": "https://www.larepublica.co/especiales/especial-elecciones-presidenciales-2022/elecciones-presidenciales-en-las-que-perdio-el-candidato-que-gano-la-primera-vuelta-3387134",
-     "reaccion_pb": 364.5
+     "reaccion_pb": 364.9
     },
     {
      "fecha": "2026-06-22",
      "titular": "resultados de las elecciones presidenciales de colombia",
      "url": "https://www.larepublica.co/especiales/es-la-economia-estupido-2026/resultados-de-las-elecciones-presidenciales-de-colombia-4419711",
-     "reaccion_pb": -208.8
+     "reaccion_pb": -208.5
     }
    ],
    "titulares_clasificados": 4,
-   "q_direccion": 0.7436,
-   "q_tamano": 0.0102
+   "q_direccion": 0.731,
+   "q_tamano": 0.0068
   },
   "eeuu_castigo": {
    "es": "Aranceles, sanciones o descertificación de EE. UU. a Colombia",
    "en": "US tariffs, sanctions or decertification on Colombia",
-   "n": 15,
-   "media_pb": -31.5,
+   "n": 16,
+   "media_pb": -34.5,
    "ic95": [
-    -92.9,
-    32.0
+    -91.4,
+    26.3
    ],
-   "p_direccion": 0.2298,
-   "tamano_pb": 109.2,
+   "p_direccion": 0.1812,
+   "tamano_pb": 107.5,
    "tamano_tipico_pb": 74.6,
-   "veces_lo_normal": 1.47,
-   "p_tamano": 0.0252,
-   "debilita": 0.267,
+   "veces_lo_normal": 1.44,
+   "p_tamano": 0.0314,
+   "debilita": 0.25,
    "antes": {
-    "n": 15,
-    "media_pb": -31.2,
+    "n": 16,
+    "media_pb": -33.7,
     "ic95": [
-     -79.8,
-     13.9
+     -79.6,
+     9.3
     ],
-    "p_direccion": 0.224,
-    "tamano_pb": 80.3,
+    "p_direccion": 0.173,
+    "tamano_pb": 79.9,
     "tamano_tipico_pb": 74.6,
-    "veces_lo_normal": 1.08,
-    "p_tamano": 0.386,
-    "debilita": 0.467
+    "veces_lo_normal": 1.07,
+    "p_tamano": 0.44,
+    "debilita": 0.438
    },
    "despues": {
     "n": 15,
-    "media_pb": 39.3,
+    "media_pb": 39.6,
     "ic95": [
-     -31.4,
-     108.1
+     -30.9,
+     108.3
     ],
-    "p_direccion": 0.305,
-    "tamano_pb": 122.0,
-    "tamano_tipico_pb": 106.0,
+    "p_direccion": 0.299,
+    "tamano_pb": 121.8,
+    "tamano_tipico_pb": 106.1,
     "veces_lo_normal": 1.15,
-    "p_tamano": 0.256,
+    "p_tamano": 0.286,
     "debilita": 0.467
    },
    "mayores": [
     {
-     "fecha": "2025-11-18",
-     "titular": "estados unidos elimino arancel de 10 para 72 de las exportaciones colombianas",
-     "url": "https://www.larepublica.co/economia/estados-unidos-elimino-arancel-de-10-para-72-de-las-exportaciones-colombianas-4272069",
-     "reaccion_pb": -200.3
-    },
-    {
      "fecha": "2025-10-20",
      "titular": "graham afirma que trump impondra aranceles a colombia por apoyar al narcotrafico",
      "url": "https://www.larepublica.co/globoeconomia/graham-afirma-que-trump-impondra-aranceles-a-colombia-por-apoyar-al-narcotrafico-4251371",
-     "reaccion_pb": 200.2
+     "reaccion_pb": 200.6
+    },
+    {
+     "fecha": "2025-11-18",
+     "titular": "estados unidos elimino arancel de 10 para 72 de las exportaciones colombianas",
+     "url": "https://www.larepublica.co/economia/estados-unidos-elimino-arancel-de-10-para-72-de-las-exportaciones-colombianas-4272069",
+     "reaccion_pb": -200.2
     },
     {
      "fecha": "2026-01-30",
      "titular": "trump amenaza con imponer aranceles a paises que suministran petroleo a cuba",
      "url": "https://www.larepublica.co/globoeconomia/trump-amenaza-con-imponer-aranceles-a-paises-que-suministran-petroleo-a-cuba-4315688",
-     "reaccion_pb": -199.6
+     "reaccion_pb": -199.1
     }
    ],
-   "titulares_clasificados": 26,
-   "q_direccion": 0.6511,
-   "q_tamano": 0.1641
+   "titulares_clasificados": 29,
+   "q_direccion": 0.5134,
+   "q_tamano": 0.1692
   }
  }
 }
