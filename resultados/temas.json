@@ -1,7 +1,7 @@
 [
  {
   "tema": 22,
-  "titulares": 10806,
+  "titulares": 10811,
   "terminos": [
    "venezuela",
    "maduro",
@@ -19,7 +19,7 @@
  },
  {
   "tema": 4,
-  "titulares": 9657,
+  "titulares": 9666,
   "terminos": [
    "cocaine",
    "drug",
@@ -37,25 +37,25 @@
  },
  {
   "tema": 34,
-  "titulares": 9038,
+  "titulares": 9047,
   "terminos": [
    "colombia",
    "colombian",
    "colombias",
-   "colombia colombia",
    "visit",
    "new",
    "amazon",
    "meghan",
    "ecuador",
    "petro",
-   "visit colombia",
-   "tourism"
+   "tourism",
+   "indigenous",
+   "travel"
   ]
  },
  {
   "tema": 2,
-  "titulares": 7192,
+  "titulares": 7195,
   "terminos": [
    "colombia",
    "exports",
@@ -73,7 +73,7 @@
  },
  {
   "tema": 12,
-  "titulares": 7151,
+  "titulares": 7188,
   "terminos": [
    "colombia",
    "colombias",
@@ -91,7 +91,7 @@
  },
  {
   "tema": 24,
-  "titulares": 6787,
+  "titulares": 6790,
   "terminos": [
    "election",
    "presidential",
@@ -109,7 +109,7 @@
  },
  {
   "tema": 3,
-  "titulares": 6730,
+  "titulares": 6736,
   "terminos": [
    "migrants",
    "border",
@@ -127,7 +127,7 @@
  },
  {
   "tema": 36,
-  "titulares": 6565,
+  "titulares": 6573,
   "terminos": [
    "peace",
    "peace talks",
@@ -145,7 +145,7 @@
  },
  {
   "tema": 23,
-  "titulares": 6506,
+  "titulares": 6514,
   "terminos": [
    "gold",
    "mining",
@@ -163,7 +163,7 @@
  },
  {
   "tema": 9,
-  "titulares": 6477,
+  "titulares": 6483,
   "terminos": [
    "rights",
    "human",
@@ -181,14 +181,14 @@
  },
  {
   "tema": 26,
-  "titulares": 6323,
+  "titulares": 6343,
   "terminos": [
    "colombian",
    "colombia",
    "kidnapped",
    "arrested",
-   "prison",
    "arrest",
+   "prison",
    "hostage",
    "arrests",
    "release",
@@ -199,7 +199,7 @@
  },
  {
   "tema": 25,
-  "titulares": 6132,
+  "titulares": 6137,
   "terminos": [
    "colombia",
    "coronavirus",
@@ -217,7 +217,7 @@
  },
  {
   "tema": 33,
-  "titulares": 5845,
+  "titulares": 5849,
   "terminos": [
    "global",
    "market",
@@ -228,21 +228,21 @@
    "school",
    "growth",
    "education",
-   "program",
    "development",
+   "program",
    "announces"
   ]
  },
  {
   "tema": 21,
-  "titulares": 5819,
+  "titulares": 5845,
   "terminos": [
    "rebels",
    "colombia",
    "farc",
    "colombian",
-   "police",
    "killed",
+   "police",
    "attack",
    "soldiers",
    "military",
@@ -253,7 +253,7 @@
  },
  {
   "tema": 11,
-  "titulares": 5799,
+  "titulares": 5804,
   "terminos": [
    "trump",
    "donald",
@@ -271,7 +271,7 @@
  },
  {
   "tema": 15,
-  "titulares": 5768,
+  "titulares": 5776,
   "terminos": [
    "climate",
    "biodiversity",
@@ -289,7 +289,7 @@
  },
  {
   "tema": 18,
-  "titulares": 5660,
+  "titulares": 5663,
   "terminos": [
    "wire",
    "life",
@@ -307,7 +307,7 @@
  },
  {
   "tema": 7,
-  "titulares": 5618,
+  "titulares": 5619,
   "terminos": [
    "president",
    "colombias",
@@ -325,7 +325,7 @@
  },
  {
   "tema": 17,
-  "titulares": 5593,
+  "titulares": 5598,
   "terminos": [
    "latin",
    "latin america",
@@ -343,7 +343,7 @@
  },
  {
   "tema": 27,
-  "titulares": 5444,
+  "titulares": 5454,
   "terminos": [
    "dead",
    "colombia",
@@ -361,7 +361,7 @@
  },
  {
   "tema": 35,
-  "titulares": 5427,
+  "titulares": 5432,
   "terminos": [
    "sofia",
    "vergara",
@@ -374,12 +374,12 @@
    "garcia",
    "griselda",
    "new",
-   "world"
+   "bogota"
   ]
  },
  {
   "tema": 5,
-  "titulares": 5108,
+  "titulares": 5110,
   "terminos": [
    "venezuelan",
    "venezuelans",
@@ -397,7 +397,7 @@
  },
  {
   "tema": 20,
-  "titulares": 4945,
+  "titulares": 4951,
   "terminos": [
    "art",
    "festival",
@@ -415,7 +415,7 @@
  },
  {
   "tema": 37,
-  "titulares": 4773,
+  "titulares": 4778,
   "terminos": [
    "military",
    "war",
@@ -433,7 +433,7 @@
  },
  {
   "tema": 39,
-  "titulares": 4736,
+  "titulares": 4741,
   "terminos": [
    "week",
    "day",
@@ -451,7 +451,7 @@
  },
  {
   "tema": 38,
-  "titulares": 4706,
+  "titulares": 4720,
   "terminos": [
    "police",
    "arrested",
@@ -469,7 +469,7 @@
  },
  {
   "tema": 28,
-  "titulares": 4582,
+  "titulares": 4588,
   "terminos": [
    "money",
    "corruption",
@@ -478,8 +478,8 @@
    "crime",
    "dea",
    "money laundering",
-   "cartel",
    "fbi",
+   "cartel",
    "case",
    "secret",
    "trial"
@@ -487,7 +487,7 @@
  },
  {
   "tema": 10,
-  "titulares": 4346,
+  "titulares": 4353,
   "terminos": [
    "murder",
    "man",
@@ -505,7 +505,7 @@
  },
  {
   "tema": 13,
-  "titulares": 4303,
+  "titulares": 4310,
   "terminos": [
    "plane",
    "airlines",
@@ -523,12 +523,12 @@
  },
  {
   "tema": 1,
-  "titulares": 4254,
+  "titulares": 4259,
   "terminos": [
    "panama",
    "argentina",
-   "colombia",
    "canal",
+   "colombia",
    "tour",
    "panama canal",
    "america",
@@ -541,7 +541,7 @@
  },
  {
   "tema": 8,
-  "titulares": 3932,
+  "titulares": 3934,
   "terminos": [
    "foo",
    "foo fighters",
@@ -559,7 +559,7 @@
  },
  {
   "tema": 6,
-  "titulares": 3908,
+  "titulares": 3909,
   "terminos": [
    "netflix",
    "film",
@@ -577,7 +577,7 @@
  },
  {
   "tema": 32,
-  "titulares": 3867,
+  "titulares": 3870,
   "terminos": [
    "family",
    "fiance",
@@ -595,7 +595,7 @@
  },
  {
   "tema": 29,
-  "titulares": 3701,
+  "titulares": 3706,
   "terminos": [
    "haiti",
    "assassination",
@@ -603,8 +603,8 @@
    "president",
    "moise",
    "haitian president",
-   "suspect",
    "murder",
+   "suspect",
    "haiti president",
    "killing",
    "suspects",
@@ -613,15 +613,15 @@
  },
  {
   "tema": 31,
-  "titulares": 3613,
+  "titulares": 3617,
   "terminos": [
    "coffee",
    "food",
    "restaurant",
    "colombian coffee",
    "cafe",
-   "best",
    "chocolate",
+   "best",
    "new",
    "restaurants",
    "prices",
@@ -643,20 +643,20 @@
    "bishop",
    "bishops",
    "priests",
-   "colombia pope",
-   "abuse"
+   "abuse",
+   "cardinal"
   ]
  },
  {
   "tema": 14,
-  "titulares": 3483,
+  "titulares": 3487,
   "terminos": [
    "meeting",
    "secretary",
    "summit",
    "meet",
-   "talks",
    "meets",
+   "talks",
    "minister",
    "conference",
    "foreign",
@@ -667,7 +667,7 @@
  },
  {
   "tema": 16,
-  "titulares": 3395,
+  "titulares": 3397,
   "terminos": [
    "prince",
    "harry",
@@ -680,7 +680,7 @@
    "liverpool",
    "markle prince",
    "tour",
-   "markles"
+   "meghan markles"
   ]
  },
  {
@@ -703,7 +703,7 @@
  },
  {
   "tema": 0,
-  "titulares": 3079,
+  "titulares": 3086,
   "terminos": [
    "aid",
    "humanitarian",
