@@ -43,7 +43,7 @@ def panel_mercado(inicio: str = INICIO) -> pd.DataFrame:
     trm = pd.read_csv(RAIZ / "datos_publicos" / "trm.csv", parse_dates=["fecha"])
     merc = pd.read_parquet(RAIZ / "datos" / "mercados.parquet") if (RAIZ / "datos" / "mercados.parquet").exists() else None
     s = trm.set_index("fecha")["trm"].sort_index()
-    s = s[s.index.dayofweek < 5]
+    s = s[s.index.day_of_week < 5]
     d = pd.DataFrame({"r": np.log(s).diff()})
     if merc is not None:
         m = variables.de_mercado(merc, s.index)

@@ -9,7 +9,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "analisis")
 import variables as va  # noqa: E402
 
 DIAS = pd.date_range("2024-01-01", "2024-08-30", freq="D")
-HABILES = DIAS[DIAS.dayofweek < 5]
+HABILES = DIAS[DIAS.day_of_week < 5]
 
 
 def _datos(semilla=0):
@@ -71,7 +71,7 @@ def test_mercado_se_lleva_hacia_adelante_en_sus_festivos():
 def test_panel_solo_dias_habiles_y_conjuntos_de_columnas():
     trm, m, n = _datos()
     d = va.panel(trm, m, n)
-    assert (d.index.dayofweek < 5).all()
+    assert (d.index.day_of_week < 5).all()
     assert {f"y{h}" for h in va.HORIZONTES} <= set(d.columns)
     propia, mercado, noticias = (va.columnas(d, k) for k in ("propia", "mercado", "noticias"))
     assert set(propia) < set(mercado) < set(noticias)

@@ -12,7 +12,7 @@ import correr, evaluacion as ev, variables  # noqa: E402
 def sintetico(senal: float, semilla=0):
     rng = np.random.default_rng(semilla)
     dias = pd.date_range("2016-06-01", "2023-12-31", freq="D")
-    habiles = dias[dias.dayofweek < 5]
+    habiles = dias[dias.day_of_week < 5]
     # tono diario del tema "fiscal": proceso AR(1) persistente
     tono = np.zeros(len(dias))
     for i in range(1, len(dias)):
