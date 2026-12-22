@@ -53,3 +53,17 @@ def test_por_gobierno_y_series():
     assert [x["gobierno"] for x in g][:3] == ["Santos", "Duque", "Petro"] and all(x["ic95"][0] > 0 for x in g)
     s = patrones.series_graficas(d, None)
     assert len(s["trm_mensual"]) > 90 and s["movimiento_medio_mensual_pct"][0]["y"] > 0
+
+
+def test_logistica_conserva_la_penalizacion():
+    import warnings
+
+    from sklearn.linear_model import LogisticRegression
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(400, 5))
+    y = (X @ rng.normal(size=5) + rng.normal(size=400) > 0).astype(int)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", FutureWarning)   # C está depreciado desde scikit-learn 1.10
+        ref = LogisticRegression(C=0.1, max_iter=2000).fit(X, y)
+    m = patrones.logistica(c=0.1, max_iter=2000).fit(X, y)
+    assert np.allclose(m.coef_, ref.coef_) and np.allclose(m.intercept_, ref.intercept_)
