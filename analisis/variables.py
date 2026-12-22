@@ -79,7 +79,7 @@ def de_titulares(t: pd.DataFrame, fechas: pd.DatetimeIndex) -> pd.DataFrame:
 
 def panel(trm: pd.DataFrame, mercados: pd.DataFrame, noticias: pd.DataFrame, titulares: pd.DataFrame | None = None) -> pd.DataFrame:
     s = trm.set_index("fecha")["trm"].sort_index()
-    s = s[s.index.dayofweek < 5]
+    s = s[s.index.day_of_week < 5]
     fechas = s.index
     partes = [de_trm(s), de_mercado(mercados, fechas), de_noticias(noticias, fechas)]
     if titulares is not None and len(titulares):

@@ -78,7 +78,7 @@ def correlaciones_cruzadas(d: pd.DataFrame, cols: list[str], max_rezago=10) -> d
         x = sorpresa(d[c])
         filas = []
         for k in range(-max_rezago, max_rezago + 1):
-            par = pd.concat([x, r.shift(-k)], axis=1).dropna()
+            par = pd.concat([x, r.shift(-k)], axis=1, sort=True).dropna()
             filas.append({"k": k, "corr": float(par.iloc[:, 0].corr(par.iloc[:, 1])), "n": len(par)})
         n = min(f["n"] for f in filas)
         out[c] = {"banda": 1.96 / np.sqrt(n), "serie": filas}
