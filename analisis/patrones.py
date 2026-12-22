@@ -16,6 +16,15 @@ from statsmodels.tsa.stattools import grangercausalitytests
 
 import evaluacion as ev
 
+
+def logistica(c: float, **kw) -> LogisticRegression:
+    """Regresión logística con penalización 1/c en cualquier versión de scikit-learn: la 1.10 depreció `C` (se elimina en
+    la 1.14) a favor de `alpha = 1/C`, y requirements.txt admite versiones anteriores, que no tienen `alpha`."""
+    if "alpha" in LogisticRegression().get_params():
+        return LogisticRegression(alpha=1 / c, **kw)
+    return LogisticRegression(C=c, **kw)
+
+
 GOBIERNOS = [("Santos", "2010-08-07", "2018-08-06"), ("Duque", "2018-08-07", "2022-08-06"),
              ("Petro", "2022-08-07", "2026-08-06"), ("Desde agosto de 2026", "2026-08-07", "2100-01-01")]
 
@@ -147,7 +156,7 @@ def movimientos_grandes(d: pd.DataFrame, cols_mercado: list[str], cols_noticias:
         umbral = hist["a_sig"].quantile(cuantil)  # el umbral también se fija solo con el pasado
         y_ent = (hist["a_sig"] > umbral).astype(int)
         for cols, dest in ((sin, ps), (con, pc)):
-            m = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), LogisticRegression(C=0.1, max_iter=2000))
+            m = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), logistica(c=0.1, max_iter=2000))
             m.fit(hist[cols], y_ent)
             dest.append(m.predict_proba(datos.loc[bloque, cols])[:, 1])
         yv.append((datos.loc[bloque, "a_sig"] > umbral).astype(int).to_numpy())
