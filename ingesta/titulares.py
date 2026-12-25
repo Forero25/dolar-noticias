@@ -150,7 +150,7 @@ def main():
             continue
         fila, textos = agregar_dia(urls_colombia(contenido), f)
         nuevos.append(fila)
-        with gzip.open(TEXTOS / f"{f:%Y%m%d}.txt.gz", "wt") as g:
+        with gzip.open(TEXTOS / f"{f:%Y%m%d}.txt.gz", "wt", encoding="utf-8") as g:
             g.write("\n".join(textos))
         if len(nuevos) >= 30:
             d = pd.concat([d, pd.DataFrame(nuevos)], ignore_index=True)
