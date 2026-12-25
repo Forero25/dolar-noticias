@@ -46,7 +46,7 @@ GitHub Actions baja los datos y corre todo cada día hábil (`.github/workflows/
 
 ## Qué mueve el dólar: guía de eventos (`nlp/guia_eventos.py`)
 
-Corpus: 264.969 titulares de La República (corrida del 7 de diciembre de 2026) con hora de publicación, tomados de los mapas del sitio que el medio publica para los buscadores (`ingesta/prensa.py`, flujo «Prensa»). Los textos quedan en la caché de GitHub Actions; el repositorio publica solo resultados.
+Corpus: los titulares de La República con hora de publicación, tomados de los mapas del sitio que el medio publica para los buscadores (`ingesta/prensa.py`, flujo «Prensa»). Los textos quedan en la caché de GitHub Actions; el repositorio publica solo resultados.
 
 1. **Tipos de evento fijados de antemano** (17): calificación, ministro de Hacienda, regla fiscal, reformas tributarias, Banco de la República, Fed, exploración petrolera, Ecopetrol, constituyente o emergencia, gabinete, paros, elecciones y castigos de EE. UU.
 2. **Detección por significado.** Filtro de tema y de acción con exclusiones (pronósticos, opiniones, otros países) y similitud de coseno con frases semilla en `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` (umbral 0,66). Un evento es el primer titular de una racha de 10 días hábiles.
@@ -54,27 +54,33 @@ Corpus: 264.969 titulares de La República (corrida del 7 de diciembre de 2026) 
 4. **Fechas confiables.** El mapa del sitio trae la última modificación: se descartan los días de actualización masiva y los artículos cuya fecha se aleja de la de sus vecinos en número; los titulares anteriores a los datos de mercado no se asignan a ningún día.
 5. **Reacción.** Cambio de la TRM entre el día hábil anterior y el siguiente, menos lo que explican los mercados globales en la misma ventana; placebo de 5.000 grupos de días al azar de los mismos años; Benjamini-Hochberg entre tipos; ventanas antes y después.
 
+<!-- eventos:inicio -->
+Titulares con día de mercado asignado: 265.775; candidatos por tema y acción: 1.052; clasificados en un tipo: 309.
+
 | Tipo | Eventos | Cambio (pb) | Tamaño vs. normal | p / q dirección | p / q tamaño |
 |---|---|---|---|---|---|
-| Resultado de elección presidencial | 3 | -77 | 4,3 | 0,310 / 0,752 | 0,000 / 0,007 |
-| Aranceles, sanciones o descertificación de EE. UU. a Colombia | 15 | -32 | 1,5 | 0,221 / 0,627 | 0,029 / 0,166 |
-| Crisis de gabinete | 11 | +85 | 1,6 | 0,008 / 0,129 | 0,034 / 0,166 |
-| Sale el ministro de Hacienda | 8 | +62 | 1,8 | 0,120 / 0,407 | 0,039 / 0,166 |
-| Rebajan la calificación de Colombia | 17 | +9 | 1,2 | 0,678 / 0,919 | 0,084 / 0,249 |
-| Paro nacional o protestas masivas | 8 | +23 | 1,4 | 0,504 / 0,919 | 0,088 / 0,249 |
-| El Banco de la República baja tasas | 20 | -13 | 1,0 | 0,502 / 0,919 | 0,176 / 0,378 |
-| Cambio en la cúpula de Ecopetrol | 3 | +14 | 1,5 | 0,827 / 0,919 | 0,206 / 0,378 |
-| Radican una reforma tributaria | 21 | +36 | 1,1 | 0,093 / 0,396 | 0,209 / 0,378 |
-| Se suspende o flexibiliza la regla fiscal | 4 | +89 | 1,2 | 0,040 / 0,229 | 0,222 / 0,378 |
-| El Banco de la República sube tasas | 25 | +4 | 1,3 | 0,845 / 0,919 | 0,255 / 0,395 |
-| La Fed baja tasas | 6 | -74 | 1,0 | 0,033 / 0,229 | 0,351 / 0,486 |
-| Se frena la exploración petrolera o el fracking | 10 | -13 | 1,1 | 0,687 / 0,919 | 0,372 / 0,486 |
-| Se hunde o retiran una reforma tributaria | 7 | +6 | 0,9 | 0,865 / 0,919 | 0,539 / 0,581 |
-| Mejoran la calificación o la perspectiva | 2 | -2 | 0,6 | 0,960 / 0,960 | 0,545 / 0,581 |
-| La Fed sube tasas | 10 | +13 | 0,9 | 0,651 / 0,919 | 0,551 / 0,581 |
-| Constituyente, expropiación o emergencia económica | 25 | -4 | 1,0 | 0,827 / 0,919 | 0,581 / 0,581 |
+| Resultado de elección presidencial | 3 | -76 | 4,3 | 0,301 / 0,731 | 0,000 / 0,007 |
+| Aranceles, sanciones o descertificación de EE. UU. a Colombia | 16 | -34 | 1,4 | 0,181 / 0,513 | 0,031 / 0,169 |
+| Crisis de gabinete | 11 | +85 | 1,6 | 0,008 / 0,129 | 0,034 / 0,169 |
+| Sale el ministro de Hacienda | 8 | +62 | 1,8 | 0,111 / 0,379 | 0,040 / 0,169 |
+| Rebajan la calificación de Colombia | 17 | +8 | 1,2 | 0,678 / 0,918 | 0,077 / 0,236 |
+| Paro nacional o protestas masivas | 8 | +23 | 1,4 | 0,513 / 0,918 | 0,083 / 0,236 |
+| El Banco de la República baja tasas | 20 | -12 | 1,0 | 0,513 / 0,918 | 0,186 / 0,374 |
+| Radican una reforma tributaria | 21 | +36 | 1,1 | 0,087 / 0,371 | 0,205 / 0,374 |
+| Cambio en la cúpula de Ecopetrol | 3 | +15 | 1,5 | 0,823 / 0,918 | 0,208 / 0,374 |
+| Se suspende o flexibiliza la regla fiscal | 4 | +89 | 1,2 | 0,040 / 0,226 | 0,220 / 0,374 |
+| El Banco de la República sube tasas | 25 | +5 | 1,3 | 0,834 / 0,918 | 0,257 / 0,398 |
+| La Fed baja tasas | 6 | -74 | 1,0 | 0,033 / 0,226 | 0,355 / 0,489 |
+| Se frena la exploración petrolera o el fracking | 10 | -12 | 1,1 | 0,719 / 0,918 | 0,374 / 0,489 |
+| Mejoran la calificación o la perspectiva | 2 | -2 | 0,6 | 0,958 / 0,958 | 0,538 / 0,587 |
+| Se hunde o retiran una reforma tributaria | 7 | +6 | 0,9 | 0,864 / 0,918 | 0,544 / 0,587 |
+| La Fed sube tasas | 10 | +14 | 0,9 | 0,653 / 0,918 | 0,552 / 0,587 |
+| Constituyente, expropiación o emergencia económica | 26 | -7 | 1,0 | 0,735 / 0,918 | 0,604 / 0,604 |
 
-Solo las elecciones presidenciales pasan la corrección completa (q < 0,1). Resultados en `resultados/eventos.json`, que el flujo «Prensa» recalcula cada semana con los titulares nuevos; el placebo tiene semilla fija, pero sortea entre días que siguen sumándose, así que los valores p pueden moverse en el segundo o tercer decimal de una semana a otra.
+Solo «Resultado de elección presidencial» pasa la corrección completa (q < 0,1).
+<!-- eventos:fin -->
+
+Resultados en `resultados/eventos.json`, que el flujo «Guía de eventos» recalcula cada semana con los titulares nuevos; la tabla de arriba la escribe `nlp/tabla_readme.py` desde ese archivo en la misma corrida; el placebo tiene semilla fija, pero sortea entre días que siguen sumándose, así que los valores p pueden moverse en el segundo o tercer decimal de una semana a otra.
 
 Antes de los eventos se probó palabra por palabra (`nlp/palabras.py`, `nlp/prensa_nlp.py`, resultados en `resultados/prensa_nlp.json`; corrida con titulares hasta el 4 de diciembre de 2026). De 1.883 palabras y pares de palabras, ninguna se asocia con movimientos más grandes del dólar: 0 pasan la corrección por pruebas múltiples, frente a 1,5 en promedio con fechas barajadas al azar. En la dirección pasa una sola («ministro», q = 0,051), y con fechas barajadas también llega a pasar una por azar: no alcanza para hablar de una señal. Los discursos del presidente no se incluyeron: los sitios de la Presidencia no responden desde los servidores de GitHub Actions.
 
