@@ -10,7 +10,7 @@ import corpus  # noqa: E402
 
 
 def escribir(carpeta: pathlib.Path, dia: str, lineas: list[str]):
-    with gzip.open(carpeta / f"{dia}.txt.gz", "wt") as g:
+    with gzip.open(carpeta / f"{dia}.txt.gz", "wt", encoding="utf-8") as g:
         g.write("\n".join(lineas))
 
 
@@ -22,6 +22,14 @@ def test_leer_cuenta_cada_titular_una_vez_por_dia_y_descarta_los_cortos(tmp_path
     assert d["fecha"].dt.strftime("%Y-%m-%d").tolist() == ["2026-12-01", "2026-12-02", "2026-12-02"]
     assert d["texto"].tolist() == ["dolar sube con el petroleo", "dolar sube con el petroleo", "peso colombiano se fortalece hoy"]
     assert set(d.columns) == {"fecha", "texto", "idioma"}
+
+
+def test_leer_decodifica_en_utf8(tmp_path, monkeypatch):
+    """Quitar tildes no deja todo en ASCII (ß, ø, œ siguen); el archivo se lee en UTF-8 en cualquier sistema."""
+    monkeypatch.setattr(corpus, "TEXTOS", tmp_path)
+    with gzip.open(tmp_path / "20261203.txt.gz", "wb") as g:
+        g.write("bundesbank straße dolar sube\nkrone øre pierde fuerza".encode("utf-8"))
+    assert corpus.leer()["texto"].tolist() == ["bundesbank straße dolar sube", "krone øre pierde fuerza"]
 
 
 def test_terminos_por_dia_cuenta_titulares_no_repeticiones():

@@ -86,7 +86,7 @@ def a_bogota(x: pd.Series) -> pd.Series:
 def main(limite_segundos: float = 60 * 60 * 4):
     t0 = time.time()
     CARPETA.mkdir(parents=True, exist_ok=True)
-    estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {}
+    estado = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
     s = requests.Session()
     actual = pd.Timestamp.now(tz="America/Bogota").strftime("%Y-%m")
     for fuente, cfg in FUENTES.items():
@@ -111,7 +111,7 @@ def main(limite_segundos: float = 60 * 60 * 4):
                 d.to_parquet(CARPETA / f"{fuente}_{mes}.parquet", index=False)
             hechos.add(mes)
             estado[fuente] = sorted(hechos)
-            ESTADO.write_text(json.dumps(estado))
+            ESTADO.write_text(json.dumps(estado), encoding="utf-8")
             print(fuente, mes, len(d), flush=True)
     todo = pd.concat([pd.read_parquet(f) for f in CARPETA.glob("*.parquet")], ignore_index=True).drop_duplicates("url")
     r = todo.assign(fecha=todo["fecha_hora"].dt.normalize()).groupby(["fecha", "medio"]).size().unstack(fill_value=0)

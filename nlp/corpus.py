@@ -36,7 +36,7 @@ def leer() -> pd.DataFrame:
     filas = []
     for f in sorted(TEXTOS.glob("*.txt.gz")):
         fecha = pd.Timestamp(f.name[:8])
-        with gzip.open(f, "rt") as g:
+        with gzip.open(f, "rt", encoding="utf-8") as g:  # ingesta/titulares.py los escribe en UTF-8
             for t in set(x.strip() for x in g.read().splitlines()):
                 if len(t.split()) >= 3:
                     filas.append((fecha, t))

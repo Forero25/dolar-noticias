@@ -74,10 +74,10 @@ def _caido():
 
 def test_portal_caido_conserva_la_trm_publicada(tmp_path, capsys):
     salida = tmp_path / "trm.csv"
-    salida.write_text("fecha,vigencia,trm\n2026-12-17,2026-12-18,3800.0\n2026-12-18,2026-12-19,3810.5\n")
-    antes = salida.read_text()
+    salida.write_text("fecha,vigencia,trm\n2026-12-17,2026-12-18,3800.0\n2026-12-18,2026-12-19,3810.5\n", encoding="utf-8")
+    antes = salida.read_text(encoding="utf-8")
     trm.main(salida, descargar=_caido)
-    assert salida.read_text() == antes
+    assert salida.read_text(encoding="utf-8") == antes
     salida_texto = capsys.readouterr().out
     assert "::warning::" in salida_texto and "2026-12-18" in salida_texto
 
