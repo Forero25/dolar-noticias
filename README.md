@@ -55,27 +55,27 @@ Corpus: los titulares de La República con hora de publicación, tomados de los 
 5. **Reacción.** Cambio de la TRM entre el día hábil anterior y el siguiente, menos lo que explican los mercados globales en la misma ventana; placebo de 5.000 grupos de días al azar de los mismos años; Benjamini-Hochberg entre tipos; ventanas antes y después.
 
 <!-- eventos:inicio -->
-Titulares con día de mercado asignado: 265.775; candidatos por tema y acción: 1.052; clasificados en un tipo: 309.
+Titulares con día de mercado asignado: 266.253; candidatos por tema y acción: 1.055; clasificados en un tipo: 310.
 
 | Tipo | Eventos | Cambio (pb) | Tamaño vs. normal | p / q dirección | p / q tamaño |
 |---|---|---|---|---|---|
-| Resultado de elección presidencial | 3 | -76 | 4,3 | 0,301 / 0,731 | 0,000 / 0,007 |
-| Aranceles, sanciones o descertificación de EE. UU. a Colombia | 16 | -34 | 1,4 | 0,181 / 0,513 | 0,031 / 0,169 |
-| Crisis de gabinete | 11 | +85 | 1,6 | 0,008 / 0,129 | 0,034 / 0,169 |
-| Sale el ministro de Hacienda | 8 | +62 | 1,8 | 0,111 / 0,379 | 0,040 / 0,169 |
-| Rebajan la calificación de Colombia | 17 | +8 | 1,2 | 0,678 / 0,918 | 0,077 / 0,236 |
-| Paro nacional o protestas masivas | 8 | +23 | 1,4 | 0,513 / 0,918 | 0,083 / 0,236 |
-| El Banco de la República baja tasas | 20 | -12 | 1,0 | 0,513 / 0,918 | 0,186 / 0,374 |
-| Radican una reforma tributaria | 21 | +36 | 1,1 | 0,087 / 0,371 | 0,205 / 0,374 |
-| Cambio en la cúpula de Ecopetrol | 3 | +15 | 1,5 | 0,823 / 0,918 | 0,208 / 0,374 |
-| Se suspende o flexibiliza la regla fiscal | 4 | +89 | 1,2 | 0,040 / 0,226 | 0,220 / 0,374 |
-| El Banco de la República sube tasas | 25 | +5 | 1,3 | 0,834 / 0,918 | 0,257 / 0,398 |
-| La Fed baja tasas | 6 | -74 | 1,0 | 0,033 / 0,226 | 0,355 / 0,489 |
-| Se frena la exploración petrolera o el fracking | 10 | -12 | 1,1 | 0,719 / 0,918 | 0,374 / 0,489 |
-| Mejoran la calificación o la perspectiva | 2 | -2 | 0,6 | 0,958 / 0,958 | 0,538 / 0,587 |
-| Se hunde o retiran una reforma tributaria | 7 | +6 | 0,9 | 0,864 / 0,918 | 0,544 / 0,587 |
-| La Fed sube tasas | 10 | +14 | 0,9 | 0,653 / 0,918 | 0,552 / 0,587 |
-| Constituyente, expropiación o emergencia económica | 26 | -7 | 1,0 | 0,735 / 0,918 | 0,604 / 0,604 |
+| Resultado de elección presidencial | 3 | -76 | 4,3 | 0,310 / 0,754 | 0,000 / 0,003 |
+| Crisis de gabinete | 11 | +85 | 1,6 | 0,008 / 0,129 | 0,034 / 0,212 |
+| Sale el ministro de Hacienda | 8 | +62 | 1,8 | 0,113 / 0,384 | 0,037 / 0,212 |
+| Aranceles, sanciones o descertificación de EE. UU. a Colombia | 16 | -29 | 1,4 | 0,269 / 0,754 | 0,059 / 0,237 |
+| Rebajan la calificación de Colombia | 18 | +0 | 1,2 | 0,990 / 0,990 | 0,070 / 0,237 |
+| Paro nacional o protestas masivas | 8 | +23 | 1,4 | 0,512 / 0,959 | 0,084 / 0,239 |
+| El Banco de la República baja tasas | 20 | -12 | 1,0 | 0,514 / 0,959 | 0,187 / 0,375 |
+| Radican una reforma tributaria | 21 | +36 | 1,1 | 0,079 / 0,337 | 0,205 / 0,375 |
+| Cambio en la cúpula de Ecopetrol | 3 | +15 | 1,5 | 0,822 / 0,980 | 0,208 / 0,375 |
+| Se suspende o flexibiliza la regla fiscal | 4 | +89 | 1,2 | 0,040 / 0,227 | 0,220 / 0,375 |
+| El Banco de la República sube tasas | 26 | +9 | 1,3 | 0,708 / 0,959 | 0,261 / 0,404 |
+| La Fed baja tasas | 6 | -74 | 1,0 | 0,034 / 0,227 | 0,357 / 0,492 |
+| Se frena la exploración petrolera o el fracking | 10 | -12 | 1,1 | 0,709 / 0,959 | 0,377 / 0,492 |
+| Mejoran la calificación o la perspectiva | 2 | -2 | 0,6 | 0,957 / 0,990 | 0,537 / 0,597 |
+| Se hunde o retiran una reforma tributaria | 7 | +6 | 0,9 | 0,865 / 0,980 | 0,543 / 0,597 |
+| La Fed sube tasas | 10 | +14 | 0,9 | 0,641 / 0,959 | 0,561 / 0,597 |
+| Constituyente, expropiación o emergencia económica | 26 | -7 | 1,0 | 0,734 / 0,959 | 0,623 / 0,623 |
 
 Solo «Resultado de elección presidencial» pasa la corrección completa (q < 0,1).
 <!-- eventos:fin -->
