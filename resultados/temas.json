@@ -1,7 +1,7 @@
 [
  {
   "tema": 22,
-  "titulares": 10811,
+  "titulares": 10814,
   "terminos": [
    "venezuela",
    "maduro",
@@ -19,7 +19,7 @@
  },
  {
   "tema": 4,
-  "titulares": 9666,
+  "titulares": 9683,
   "terminos": [
    "cocaine",
    "drug",
@@ -37,7 +37,7 @@
  },
  {
   "tema": 34,
-  "titulares": 9047,
+  "titulares": 9059,
   "terminos": [
    "colombia",
    "colombian",
@@ -55,7 +55,7 @@
  },
  {
   "tema": 2,
-  "titulares": 7195,
+  "titulares": 7198,
   "terminos": [
    "colombia",
    "exports",
@@ -73,7 +73,7 @@
  },
  {
   "tema": 12,
-  "titulares": 7188,
+  "titulares": 7197,
   "terminos": [
    "colombia",
    "colombias",
@@ -91,7 +91,7 @@
  },
  {
   "tema": 24,
-  "titulares": 6790,
+  "titulares": 6791,
   "terminos": [
    "election",
    "presidential",
@@ -109,7 +109,7 @@
  },
  {
   "tema": 3,
-  "titulares": 6736,
+  "titulares": 6746,
   "terminos": [
    "migrants",
    "border",
@@ -145,7 +145,7 @@
  },
  {
   "tema": 23,
-  "titulares": 6514,
+  "titulares": 6518,
   "terminos": [
    "gold",
    "mining",
@@ -163,7 +163,7 @@
  },
  {
   "tema": 9,
-  "titulares": 6483,
+  "titulares": 6489,
   "terminos": [
    "rights",
    "human",
@@ -181,7 +181,7 @@
  },
  {
   "tema": 26,
-  "titulares": 6343,
+  "titulares": 6349,
   "terminos": [
    "colombian",
    "colombia",
@@ -199,7 +199,7 @@
  },
  {
   "tema": 25,
-  "titulares": 6137,
+  "titulares": 6141,
   "terminos": [
    "colombia",
    "coronavirus",
@@ -213,6 +213,24 @@
    "latin america",
    "crisis",
    "ecuador"
+  ]
+ },
+ {
+  "tema": 21,
+  "titulares": 5857,
+  "terminos": [
+   "rebels",
+   "colombia",
+   "farc",
+   "colombian",
+   "killed",
+   "attack",
+   "police",
+   "soldiers",
+   "military",
+   "army",
+   "bomb",
+   "colombias"
   ]
  },
  {
@@ -234,26 +252,8 @@
   ]
  },
  {
-  "tema": 21,
-  "titulares": 5845,
-  "terminos": [
-   "rebels",
-   "colombia",
-   "farc",
-   "colombian",
-   "killed",
-   "police",
-   "attack",
-   "soldiers",
-   "military",
-   "army",
-   "bomb",
-   "colombias"
-  ]
- },
- {
   "tema": 11,
-  "titulares": 5804,
+  "titulares": 5827,
   "terminos": [
    "trump",
    "donald",
@@ -271,7 +271,7 @@
  },
  {
   "tema": 15,
-  "titulares": 5776,
+  "titulares": 5782,
   "terminos": [
    "climate",
    "biodiversity",
@@ -289,7 +289,7 @@
  },
  {
   "tema": 18,
-  "titulares": 5663,
+  "titulares": 5666,
   "terminos": [
    "wire",
    "life",
@@ -307,7 +307,7 @@
  },
  {
   "tema": 7,
-  "titulares": 5619,
+  "titulares": 5624,
   "terminos": [
    "president",
    "colombias",
@@ -325,7 +325,7 @@
  },
  {
   "tema": 17,
-  "titulares": 5598,
+  "titulares": 5600,
   "terminos": [
    "latin",
    "latin america",
@@ -343,7 +343,7 @@
  },
  {
   "tema": 27,
-  "titulares": 5454,
+  "titulares": 5465,
   "terminos": [
    "dead",
    "colombia",
@@ -361,7 +361,7 @@
  },
  {
   "tema": 35,
-  "titulares": 5432,
+  "titulares": 5434,
   "terminos": [
    "sofia",
    "vergara",
@@ -379,7 +379,7 @@
  },
  {
   "tema": 5,
-  "titulares": 5110,
+  "titulares": 5118,
   "terminos": [
    "venezuelan",
    "venezuelans",
@@ -397,7 +397,7 @@
  },
  {
   "tema": 20,
-  "titulares": 4951,
+  "titulares": 4958,
   "terminos": [
    "art",
    "festival",
@@ -415,7 +415,7 @@
  },
  {
   "tema": 37,
-  "titulares": 4778,
+  "titulares": 4799,
   "terminos": [
    "military",
    "war",
@@ -426,14 +426,14 @@
    "security",
    "strike",
    "america",
+   "boat",
    "iran",
-   "terrorism",
-   "boat"
+   "terrorism"
   ]
  },
  {
   "tema": 39,
-  "titulares": 4741,
+  "titulares": 4746,
   "terminos": [
    "week",
    "day",
@@ -451,7 +451,7 @@
  },
  {
   "tema": 38,
-  "titulares": 4720,
+  "titulares": 4727,
   "terminos": [
    "police",
    "arrested",
@@ -461,8 +461,8 @@
    "prison",
    "arrests",
    "jail",
-   "mayor",
    "judge",
+   "mayor",
    "county",
    "court"
   ]
@@ -487,7 +487,7 @@
  },
  {
   "tema": 10,
-  "titulares": 4353,
+  "titulares": 4370,
   "terminos": [
    "murder",
    "man",
@@ -505,7 +505,7 @@
  },
  {
   "tema": 13,
-  "titulares": 4310,
+  "titulares": 4314,
   "terminos": [
    "plane",
    "airlines",
@@ -523,7 +523,7 @@
  },
  {
   "tema": 1,
-  "titulares": 4259,
+  "titulares": 4265,
   "terminos": [
    "panama",
    "argentina",
@@ -531,8 +531,8 @@
    "colombia",
    "tour",
    "panama canal",
-   "america",
    "chile",
+   "america",
    "etf",
    "latin",
    "caribbean",
@@ -559,7 +559,7 @@
  },
  {
   "tema": 6,
-  "titulares": 3909,
+  "titulares": 3910,
   "terminos": [
    "netflix",
    "film",
@@ -577,7 +577,7 @@
  },
  {
   "tema": 32,
-  "titulares": 3870,
+  "titulares": 3871,
   "terminos": [
    "family",
    "fiance",
@@ -595,7 +595,7 @@
  },
  {
   "tema": 29,
-  "titulares": 3706,
+  "titulares": 3708,
   "terminos": [
    "haiti",
    "assassination",
@@ -613,15 +613,15 @@
  },
  {
   "tema": 31,
-  "titulares": 3617,
+  "titulares": 3618,
   "terminos": [
    "coffee",
    "food",
    "restaurant",
    "colombian coffee",
    "cafe",
-   "chocolate",
    "best",
+   "chocolate",
    "new",
    "restaurants",
    "prices",
@@ -631,7 +631,7 @@
  },
  {
   "tema": 30,
-  "titulares": 3522,
+  "titulares": 3523,
   "terminos": [
    "pope",
    "francis",
@@ -649,7 +649,7 @@
  },
  {
   "tema": 14,
-  "titulares": 3487,
+  "titulares": 3492,
   "terminos": [
    "meeting",
    "secretary",
@@ -667,7 +667,7 @@
  },
  {
   "tema": 16,
-  "titulares": 3397,
+  "titulares": 3398,
   "terminos": [
    "prince",
    "harry",
@@ -680,12 +680,12 @@
    "liverpool",
    "markle prince",
    "tour",
-   "meghan markles"
+   "markles"
   ]
  },
  {
   "tema": 19,
-  "titulares": 3257,
+  "titulares": 3258,
   "terminos": [
    "israel",
    "gaza",
@@ -703,7 +703,7 @@
  },
  {
   "tema": 0,
-  "titulares": 3086,
+  "titulares": 3087,
   "terminos": [
    "aid",
    "humanitarian",
